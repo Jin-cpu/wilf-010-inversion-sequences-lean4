@@ -1,0 +1,2 @@
+[06_compile]
+[safe_lean] status=OK exit=0 elapsed=0.63s PeakJobMemoryUsed=213.20MB PeakProcessMemoryUsed=166.65MB limit=4096MB

@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+title: "Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4"
+message: "If you reference this Lean 4 formalization, classification data, or bijective proofs, please cite this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-26"
+license: MIT
+repository-code: "https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4"
+url: "https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4"
+authors:
+  - alias: "Jin-cpu"
+    family-names: "Wang"
+    given-names: "Jing"
+    email: "48656357az@gmail.com"
+abstract: >-
+  Complete ordinary and strong Wilf classification of all 75 standardized classical
+  length-four patterns on 010-avoiding inversion sequences, formalized in Lean 4.36.0
+  with zero Mathlib dependency, zero sorry, zero native_decide, and only the three
+  standard foundational axioms (propext, Classical.choice, Quot.sound). All 108 proof
+  modules pass independent kernel replay via lean4checker. Establishes 53 ordinary
+  Wilf classes (sharp distinguishing length 12), 59 strong Wilf classes (sharp
+  distinguishing length 10), resolves all six open pairs from Yildirim (2026) (five
+  proved via all-length bijections; the sixth pair 3012 vs 3201 disproved at minimal
+  length 12 with A_12(3012) = 6,751,302 vs A_12(3201) = 6,751,299), supplements three
+  omitted nonredundant patterns (1022, 1032, 1203), and proves that any single integer
+  power moment M_r (r >= 2) at length 10 characterizes strong Wilf equivalence.
+keywords:
+  - inversion sequences
+  - pattern avoidance
+  - Wilf equivalence
+  - strong Wilf equivalence
+  - enumerative combinatorics
+  - combinatorics
+  - Lean 4
+  - formal verification
+  - theorem proving

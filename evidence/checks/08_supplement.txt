@@ -1,0 +1,5 @@
+[08_supplement]
+All 975 distributions agree with the independent enumerator.
+First moment at length 12 separates all 59 classes. Witness verified through 12.
+Lengths 10 and 12: all 1711 polynomial gcds certified (1705, 4, 2).
+[safe_lean] status=OK exit=0 elapsed=2.97s PeakJobMemoryUsed=13.33MB PeakProcessMemoryUsed=13.33MB limit=4096MB

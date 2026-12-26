@@ -1,0 +1,7 @@
+[01_tables]
+57 rows, 596 published counts, complete agreement.
+35 rows through n=10, 18 through n=11, 4 through n=12.
+Additional patterns: 1022, 1032, 1203. Extended table: 60 x 12 = 720 counts.
+OK: all 75 patterns, 975 avoidance counts, 75 complete n=10 histograms.
+OK: Lean tables, offline reader, TSV files, all 5625 ordered pairs.
+[safe_lean] status=OK exit=0 elapsed=0.12s PeakJobMemoryUsed=11.51MB PeakProcessMemoryUsed=11.51MB limit=4096MB

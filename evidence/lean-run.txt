@@ -1,0 +1,219 @@
+Lean source SHA-256 25bea405f12886566d4a5954d1be464f01a6ef71e2701ccb52ba6cffcbc5544d
+[1/109] build  Wilf.Basic                    1.03s    468.33 MiB
+replay Wilf.Basic                    1.98s    433.68 MiB
+[2/109] build  Wilf.Reflect                  1.25s    481.87 MiB
+replay Wilf.Reflect                  2.07s    435.60 MiB
+[3/109] build  Wilf.Tail                     1.04s    476.62 MiB
+replay Wilf.Tail                     2.00s    435.46 MiB
+[4/109] build  Wilf.Shape                    1.07s    478.99 MiB
+replay Wilf.Shape                    2.00s    435.98 MiB
+[5/109] build  Wilf.Fill                     1.11s    483.53 MiB
+replay Wilf.Fill                     2.27s    436.81 MiB
+[6/109] build  Wilf.Lead                     0.92s    476.04 MiB
+replay Wilf.Lead                     2.19s    436.27 MiB
+[7/109] build  Wilf.Repeat                   1.37s    483.52 MiB
+replay Wilf.Repeat                   3.62s    436.74 MiB
+[8/109] build  Wilf.Census                   1.83s    469.14 MiB
+replay Wilf.Census                   2.76s    435.88 MiB
+[9/109] build  Wilf.Residual                 0.92s    465.71 MiB
+replay Wilf.Residual                 1.98s    436.64 MiB
+[10/109] build  Wilf.Bits                     1.01s    475.39 MiB
+replay Wilf.Bits                     2.11s    437.88 MiB
+[11/109] build  Wilf.Engine                   1.14s    479.98 MiB
+replay Wilf.Engine                   2.13s    439.98 MiB
+[12/109] build  Wilf.Patterns                 1.12s    477.32 MiB
+replay Wilf.Patterns                 2.42s    438.24 MiB
+[13/109] build  Wilf.Split                    1.25s    478.20 MiB
+replay Wilf.Split                    3.09s    437.03 MiB
+[14/109] build  Wilf.Ranks                    2.14s    482.85 MiB
+replay Wilf.Ranks                    4.84s    436.89 MiB
+[15/109] build  Wilf.Alphabet                 1.77s    605.71 MiB
+replay Wilf.Alphabet                 2.67s    585.34 MiB
+[16/109] build  Wilf.Redundant                1.38s    479.73 MiB
+replay Wilf.Redundant                2.27s    449.35 MiB
+[17/109] build  Wilf.Table                    1.67s    584.56 MiB
+replay Wilf.Table                    2.97s    547.91 MiB
+[18/109] build  Wilf.Code                     1.04s    479.75 MiB
+replay Wilf.Code                     2.30s    438.21 MiB
+[19/109] build  Wilf.Assign                   1.23s    475.14 MiB
+replay Wilf.Assign                   2.22s    438.60 MiB
+[20/109] build  Wilf.Relabel                  1.21s    484.94 MiB
+replay Wilf.Relabel                  2.23s    446.41 MiB
+[21/109] build  Wilf.Eight                    1.56s    502.00 MiB
+replay Wilf.Eight                    2.39s    442.70 MiB
+[22/109] build  Wilf.Difference               8.62s    932.50 MiB
+replay Wilf.Difference               8.88s    909.34 MiB
+[23/109] build  Wilf.Minimum                  4.57s    954.78 MiB
+replay Wilf.Minimum                  5.92s    935.66 MiB
+[24/109] build  Wilf.Values01                39.90s   1708.06 MiB
+replay Wilf.Values01                52.37s   1689.14 MiB
+[25/109] build  Wilf.Values02                31.91s   1253.88 MiB
+replay Wilf.Values02                21.69s   1237.53 MiB
+[26/109] build  Wilf.Values03                19.07s   1144.79 MiB
+replay Wilf.Values03                20.23s   1117.28 MiB
+[27/109] build  Wilf.Values04                16.99s   1145.20 MiB
+replay Wilf.Values04                17.94s   1124.25 MiB
+[28/109] build  Wilf.Values05                11.30s    993.21 MiB
+replay Wilf.Values05                12.48s    992.53 MiB
+[29/109] build  Wilf.Values06                19.08s    927.54 MiB
+replay Wilf.Values06                16.49s    908.47 MiB
+[30/109] build  Wilf.Values07                11.52s    828.41 MiB
+replay Wilf.Values07                12.59s    812.86 MiB
+[31/109] build  Wilf.Values08                12.79s   1050.04 MiB
+replay Wilf.Values08                14.06s   1041.80 MiB
+[32/109] build  Wilf.Values09                20.50s   1733.86 MiB
+replay Wilf.Values09                22.22s   1714.93 MiB
+[33/109] build  Wilf.Values10                21.79s   1431.67 MiB
+replay Wilf.Values10                22.53s   1429.73 MiB
+[34/109] build  Wilf.Values11                15.67s   1022.48 MiB
+replay Wilf.Values11                16.35s    999.92 MiB
+[35/109] build  Wilf.Values12                 8.06s    830.34 MiB
+replay Wilf.Values12                 9.25s    813.11 MiB
+[36/109] build  Wilf.Values13                14.32s   1140.55 MiB
+replay Wilf.Values13                15.06s   1129.17 MiB
+[37/109] build  Wilf.Values14                11.99s   1054.43 MiB
+replay Wilf.Values14                12.81s   1024.00 MiB
+[38/109] build  Wilf.Values15                12.32s    927.94 MiB
+replay Wilf.Values15                13.20s    909.57 MiB
+[39/109] build  Wilf.Values16                11.05s   1081.91 MiB
+replay Wilf.Values16                12.35s   1063.67 MiB
+[40/109] build  Wilf.Values17                12.79s   1086.14 MiB
+replay Wilf.Values17                13.23s   1055.12 MiB
+[41/109] build  Wilf.Verified                 0.95s    475.64 MiB
+replay Wilf.Verified                 1.88s    442.21 MiB
+[42/109] build  Wilf.Classification           1.00s    482.35 MiB
+replay Wilf.Classification           2.00s    443.13 MiB
+[43/109] build  Wilf.Lookup                   0.92s    478.42 MiB
+replay Wilf.Lookup                   1.86s    442.61 MiB
+[44/109] build  Wilf.Joint                    1.13s    486.94 MiB
+replay Wilf.Joint                    1.95s    440.20 MiB
+[45/109] build  Wilf.Cells                   15.11s   1398.39 MiB
+replay Wilf.Cells                   15.65s   1376.75 MiB
+[46/109] build  Wilf.Prefix01                13.41s    895.18 MiB
+replay Wilf.Prefix01                14.77s    877.49 MiB
+[47/109] build  Wilf.Prefix02                10.70s    803.17 MiB
+replay Wilf.Prefix02                11.71s    775.91 MiB
+[48/109] build  Wilf.Prefix03                13.68s    834.95 MiB
+replay Wilf.Prefix03                14.78s    811.56 MiB
+[49/109] build  Wilf.Prefix04                11.45s    834.75 MiB
+replay Wilf.Prefix04                14.12s    811.54 MiB
+[50/109] build  Wilf.Prefix05                18.59s    832.52 MiB
+replay Wilf.Prefix05                25.14s    809.64 MiB
+[51/109] build  Wilf.Prefix06                20.70s   1053.09 MiB
+replay Wilf.Prefix06                27.67s   1017.23 MiB
+[52/109] build  Wilf.Prefix07                25.39s   1020.96 MiB
+replay Wilf.Prefix07                24.70s    982.23 MiB
+[53/109] build  Wilf.Prefix08                14.09s    836.08 MiB
+replay Wilf.Prefix08                24.26s    809.89 MiB
+[54/109] build  Wilf.Prefix09                15.30s    915.45 MiB
+replay Wilf.Prefix09                11.37s    909.73 MiB
+[55/109] build  Wilf.Data                     5.84s    517.02 MiB
+replay Wilf.Data                     2.38s    451.74 MiB
+[56/109] build  Wilf.Occurrences              2.04s    479.11 MiB
+replay Wilf.Occurrences              4.61s    437.85 MiB
+[57/109] build  Wilf.Strong                   1.74s    467.86 MiB
+replay Wilf.Strong                   4.57s    437.41 MiB
+[58/109] build  Wilf.StrongPairs              1.75s    471.34 MiB
+replay Wilf.StrongPairs              4.79s    441.53 MiB
+[59/109] build  Wilf.Digits                   1.90s    475.91 MiB
+replay Wilf.Digits                   4.61s    438.67 MiB
+[60/109] build  Wilf.Tally                    2.00s    477.37 MiB
+replay Wilf.Tally                    4.61s    438.68 MiB
+[61/109] build  Wilf.Multistate               2.13s    487.47 MiB
+replay Wilf.Multistate               4.94s    440.66 MiB
+[62/109] build  Wilf.MultiEngine              1.82s    477.70 MiB
+replay Wilf.MultiEngine              4.73s    440.02 MiB
+[63/109] build  Wilf.StrongTable              2.83s    587.30 MiB
+replay Wilf.StrongTable              5.69s    552.44 MiB
+[64/109] build  Wilf.Quick                    1.78s    465.85 MiB
+replay Wilf.Quick                    4.64s    439.33 MiB
+[65/109] build  Wilf.Polynomial               2.03s    480.61 MiB
+replay Wilf.Polynomial               4.77s    440.55 MiB
+[66/109] build  Wilf.Dist01                  77.44s   1654.94 MiB
+replay Wilf.Dist01                  74.11s   1625.28 MiB
+[67/109] build  Wilf.Dist02                  58.02s   1229.08 MiB
+replay Wilf.Dist02                  45.94s   1201.57 MiB
+[68/109] build  Wilf.Dist03                  78.81s   1273.40 MiB
+replay Wilf.Dist03                  70.79s   1249.49 MiB
+[69/109] build  Wilf.Dist04                  80.00s   1286.56 MiB
+replay Wilf.Dist04                  94.84s   1259.28 MiB
+[70/109] build  Wilf.Dist05                  51.39s   1820.26 MiB
+replay Wilf.Dist05                  63.85s   1794.20 MiB
+[71/109] build  Wilf.Dist06                  46.40s   1695.38 MiB
+replay Wilf.Dist06                  47.43s   1669.63 MiB
+[72/109] build  Wilf.Dist07                 124.48s   1265.32 MiB
+replay Wilf.Dist07                 119.15s   1259.20 MiB
+[73/109] build  Wilf.Dist08                  78.37s   1320.69 MiB
+replay Wilf.Dist08                 113.38s   1293.98 MiB
+[74/109] build  Wilf.Dist09                  62.28s   1590.63 MiB
+replay Wilf.Dist09                  49.75s   1565.77 MiB
+[75/109] build  Wilf.Dist10                  53.62s   1462.57 MiB
+replay Wilf.Dist10                  55.74s   1436.08 MiB
+[76/109] build  Wilf.Dist11                  20.62s    996.15 MiB
+replay Wilf.Dist11                  21.18s    976.25 MiB
+[77/109] build  Wilf.Dist12                  21.04s   1096.29 MiB
+replay Wilf.Dist12                  22.00s   1077.37 MiB
+[78/109] build  Wilf.Dist13                  21.99s   1094.64 MiB
+replay Wilf.Dist13                  25.57s   1074.18 MiB
+[79/109] build  Wilf.Dist14                 114.40s   1127.56 MiB
+replay Wilf.Dist14                 116.40s   1104.59 MiB
+[80/109] build  Wilf.Dist15                  89.54s   1199.87 MiB
+replay Wilf.Dist15                  90.81s   1175.95 MiB
+[81/109] build  Wilf.Dist16                  24.28s    912.87 MiB
+replay Wilf.Dist16                  25.65s    889.82 MiB
+[82/109] build  Wilf.Dist17                  59.62s    989.95 MiB
+replay Wilf.Dist17                  61.57s    966.46 MiB
+[83/109] build  Wilf.Dist18                  11.37s    871.74 MiB
+replay Wilf.Dist18                  13.72s    839.28 MiB
+[84/109] build  Wilf.Dist19                  20.09s    797.44 MiB
+replay Wilf.Dist19                  21.45s    774.23 MiB
+[85/109] build  Wilf.Dist20                  15.25s    933.41 MiB
+replay Wilf.Dist20                  17.78s    910.37 MiB
+[86/109] build  Wilf.Dist21                  17.96s    737.32 MiB
+replay Wilf.Dist21                  21.18s    713.88 MiB
+[87/109] build  Wilf.Dist22                  11.56s    740.34 MiB
+replay Wilf.Dist22                  13.20s    715.71 MiB
+[88/109] build  Wilf.Dist23                  26.07s    780.20 MiB
+replay Wilf.Dist23                  27.80s    756.45 MiB
+[89/109] build  Wilf.Dist24                   9.19s    741.65 MiB
+replay Wilf.Dist24                  11.41s    704.88 MiB
+[90/109] build  Wilf.Dist25                   6.94s    741.66 MiB
+replay Wilf.Dist25                   9.90s    695.69 MiB
+[91/109] build  Wilf.Dist26                   7.49s    773.08 MiB
+replay Wilf.Dist26                  10.01s    738.33 MiB
+[92/109] build  Wilf.Dist27                  23.96s    772.09 MiB
+replay Wilf.Dist27                  25.80s    737.04 MiB
+[93/109] build  Wilf.Dist28                  35.41s    804.30 MiB
+replay Wilf.Dist28                  36.62s    759.52 MiB
+[94/109] build  Wilf.Dist29                  17.10s    807.09 MiB
+replay Wilf.Dist29                  20.10s    767.97 MiB
+[95/109] build  Wilf.Dist30                   4.14s    701.75 MiB
+replay Wilf.Dist30                   6.87s    681.45 MiB
+[96/109] build  Wilf.StrongVerified           1.78s    480.30 MiB
+replay Wilf.StrongVerified           4.55s    448.86 MiB
+[97/109] build  Wilf.Early                    7.18s    682.23 MiB
+replay Wilf.Early                    9.72s    658.02 MiB
+[98/109] build  Wilf.StrongClass              1.89s    491.34 MiB
+replay Wilf.StrongClass              4.48s    450.80 MiB
+[99/109] build  Wilf.StrongLookup             1.91s    486.12 MiB
+replay Wilf.StrongLookup             4.20s    449.09 MiB
+[100/109] build  Wilf.Tail3021                 8.06s    638.59 MiB
+replay Wilf.Tail3021                10.50s    571.44 MiB
+[101/109] build  Wilf.Tail3120                16.55s    643.20 MiB
+replay Wilf.Tail3120                18.63s    641.44 MiB
+[102/109] build  Wilf.OneBin                   1.78s    481.62 MiB
+replay Wilf.OneBin                   4.42s    449.96 MiB
+[103/109] build  Wilf.Growth                   1.83s    474.23 MiB
+replay Wilf.Growth                   4.29s    434.75 MiB
+[104/109] build  Wilf.Polys                    2.20s    527.40 MiB
+replay Wilf.Polys                    4.56s    489.76 MiB
+[105/109] build  Wilf.Sums                     1.78s    482.54 MiB
+replay Wilf.Sums                     4.50s    450.57 MiB
+[106/109] build  Wilf.PowerTest               19.15s    718.45 MiB
+replay Wilf.PowerTest               19.99s    684.81 MiB
+[107/109] build  Wilf.PowerClass               1.82s    483.73 MiB
+replay Wilf.PowerClass               4.39s    451.43 MiB
+[108/109] build  Wilf.WordSums                 2.00s    496.07 MiB
+replay Wilf.WordSums                 4.47s    452.36 MiB
+[109/109] build  Wilf                          1.72s    480.08 MiB
+PASS 109 targets, 223 axiom reports, replay=True, 3905.60s

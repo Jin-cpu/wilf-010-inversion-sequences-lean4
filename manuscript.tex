@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2.5em}
+\author{}
+\date{}
+\title{Wilf equivalence of length-four patterns on $010$-avoiding inversion sequences}
+\begin{document}
+\maketitle
+\begin{abstract}We classify all $75$ classical patterns of length four on the set of inversion sequences avoiding $010$. They form $53$ Wilf classes, of which $52$ are nonredundant. Five of the six pairs suggested by Y{\i}ld{\i}r{\i}m are equivalent at every length. For the sixth pair, $3012$ and $3201$, the first difference occurs at length $12$ and is exactly three. We explain this discrepancy by pairing reduced words. Counting occurrences by their positions gives $59$ strong Wilf classes. A single count at length $12$ decides ordinary equivalence, while the distribution at length $10$ decides strong equivalence. Both lengths are optimal. In fact, at length $10$ any fixed integer moment of order at least two suffices. We give bijective proofs and a Lean 4 verification of the classifications.\end{abstract}
+\noindent\small Keywords. Inversion sequence, pattern avoidance, Wilf equivalence, occurrence distribution.\par\normalsize
+\section*{1. Introduction}
+An inversion sequence of length $n$ is a word $e_1\cdots e_n$ of nonnegative integers with $e_i<i$. For a word $w$, let $\operatorname{red}(w)$ replace the smallest distinct letter by $0$, the next by $1$, and so on. An occurrence of a reduced word $\tau$ is a strictly increasing sequence of positions whose letters reduce to $\tau$. Positions need not be consecutive. In particular, avoiding $010$ means there are no indices $i<j<k$ with $e_i=e_k<e_j$.
+
+Write $C_n$ for the set of inversion sequences avoiding $010$. For $e\in C_n$ let $X_\tau(e)$ be the number of occurrences of $\tau$. Set
+
+\[F_{n,\tau}(q)=\sum_{e\in C_n}q^{X_\tau(e)},\qquad A_n(\tau)=F_{n,\tau}(0).\]
+Thus $A_n(\tau)$ counts the members of $C_n$ avoiding $\tau$. At $n=0$ we include the empty word. Two patterns are \emph{Wilf equivalent} if their avoidance counts agree at every length. They are \emph{strongly Wilf equivalent} if their polynomials agree at every length. Occurrences may overlap. We always work relative to the same background restriction $010$.
+
+Following the study of inversion sequence patterns in [1, 2], Hong and Li [3] investigated single patterns of length four. Our setting fixes a further forbidden pattern, as in Y{\i}ld{\i}r{\i}m [5]. That paper gives enumerations for eight choices of the second pattern using generating trees and related methods. In the conclusion on p. 1685, Y{\i}ld{\i}r{\i}m writes that six pairs ``may be Wilf-equivalent.''
+
+Our independent enumeration confirms that all 596 numerical entries in the 57 rows of Table 1 of Y{\i}ld{\i}r{\i}m (2026) are accurate. We complement Table 1 by including three omitted patterns and resolve the six open pairs. The additional patterns are $1022$, $1032$ and $1203$.
+
+
+\section*{2. Classification theorems}
+A standard pattern uses an initial interval of the nonnegative integers as its alphabet. Counting surjections onto alphabets of sizes $1,2,3,4$ gives $1,14,36,24$ standard patterns of length four, respectively. Of these, the following $15$ contain $010$ and hence have zero occurrences throughout $C_n$.
+
+\[0010,\ 0100,\ 0101,\ 0102,\ 0110,\ 0120,\ 0121,\ 0201,\]
+\[0210,\ 1010,\ 1020,\ 1021,\ 1201,\ 1210,\ 2010.\]
+We call these patterns redundant. The list is obtained by testing the four possible triples of positions in each pattern.
+
+\par\medskip\noindent\textbf{Theorem 1. Ordinary classification.} The $75$ patterns form $53$ Wilf classes. Besides the redundant class, there are $44$ singleton classes and the eight pairs in Table 1. Two patterns $\sigma,\tau$ are equivalent if and only if $A_{12}(\sigma)=A_{12}(\tau)$. No smaller length suffices, even if all shorter lengths are also tested.\par\medskip
+\begin{center}
+\small Table 1. The eight two-element Wilf classes. The first five rows answer questions from [5].\par\smallskip
+\begin{tabular}{llc}
+\toprule
+Pair & Construction & Strong \\
+\midrule
+$1101,\ 1011$ & Reversal of maximal intervals & Yes \\
+$2201,\ 2210$ & Two low letters after an equal pair & No \\
+$2301,\ 2310$ & Two low letters after an ascent & No \\
+$2021,\ 2120$ & Redistribution between segments & No \\
+$2012,\ 2102$ & Reversal of maximal intervals & Yes \\
+$3201,\ 3210$ & Two low letters after a descent & No \\
+$0211,\ 0212$ & Encoding first occurrences & No \\
+$0312,\ 0321$ & Low letters in the positive suffix & No \\
+\bottomrule\end{tabular}\end{center}
+Y{\i}ld{\i}r{\i}m proved the last two rows in [5, Theorem 1.6 and Lemma 1.9], using a result of Testart [4] for the last row. We include self-contained proofs. The sixth candidate in [5] pairs $3012$ with $3201$. Their avoidance counts first differ at length $12$.
+
+\par\medskip\noindent\textbf{Theorem 2. Strong classification.} There are $59$ strong Wilf classes. The only nonsingleton classes are the redundant class and the two pairs marked ``Yes'' in Table 1. The entire distribution at length $10$ decides strong equivalence, and $10$ is the least possible length.\par\medskip
+Sections 3 to 5 give the all-length bijections. Sections 6 to 8 prove the finite distinctions and explain the difference of three. Sections 9 and 10 give sharp tests for the strong classes. These results give, to the best of our knowledge, the first complete Wilf classification of classical length-four patterns on $010$-avoiding inversion sequences.
+
+
+\section*{3. Reversal and first occurrences}
+\subsection*{3.1. A reversal that preserves multiplicities}
+For each letter $x$ of a $010$-avoiding word, let $J_x$ extend from its first occurrence to its last, inclusive. Every letter in $J_x$ is at most $x$. The intervals are disjoint or nested. In fact, if two intervals cross, then the smaller of their two letters occurs on both sides of the larger one. The inclusion-maximal intervals therefore partition the word into consecutive blocks. No letter occurs in two different blocks.
+
+\par\medskip\noindent\textbf{Proposition 3.} If the first and last letters of a nonempty pattern $\rho$ agree, then $\rho$ and its reversal have the same occurrence distribution on $C_n$ for every $n$.\par\medskip
+\emph{Proof.} Reverse each maximal block in place. A block beginning at position $j$ with letter $x$ ends with the same letter. Every letter in it is at most $x<j$, so all position bounds survive reversal. The pattern $010$ is invariant under reversal, and equal endpoints cannot lie in different blocks. The resulting word is again in $C_n$.
+
+The endpoints of every maximal block are unchanged and its letters still occur only in that block. Thus the maximal blocks are exactly the same and the map is an involution. Each occurrence of $\rho$ lies in a single block because its endpoints agree. Reflect the selected positions in that block and read them in increasing order. These choices give precisely the occurrences of the reversed pattern, with an inverse given by the same reflection. This also covers a one-letter pattern.
+
+This proves the two strong pairs in Table 1. For example, $00\,|\,2122$ maps to $00\,|\,2212$. The construction applies in every pattern length.
+
+\subsection*{3.2. Two ways to read the same record of first occurrences}
+Every nonempty member of $C_n$ starts with a positive number of zeros, followed only by positive letters. A later zero would close a $010$. In the positive suffix, avoiding $0211$ in the whole word is equivalent to avoiding $100$, and avoiding $0212$ is equivalent to avoiding $101$. A leading zero supplies the extra letter in either direction of the reduction.
+
+In a suffix avoiding $010$ and $100$, a repeated letter must be the current maximum. Indeed, for a repeated $x$, any earlier larger letter either precedes the first $x$, giving $100$, or follows it, giving $010$. Repeating the current maximum is always valid. In a suffix avoiding $010$ and $101$, equal letters can enclose neither a larger nor a smaller letter. The only possible repeat is the last letter, and this choice is valid.
+
+Keep the initial zeros and record the position and value of each new positive letter. At every other position repeat the current maximum in the first reading, or the last letter in the second. New letters cannot close any of the three forbidden triples. Repeats respect the position bounds, and both readings preserve the same record. They are inverse constructions for $0211$ and $0212$.
+
+
+\section*{4. Two letters below an earlier pattern}
+Fix any nonempty standard pattern $\rho$. Let $\rho+2$ denote the word obtained by adding two to each letter. Concatenation is indicated by juxtaposition.
+
+\par\medskip\noindent\textbf{Proposition 4.} The two patterns $(\rho+2)01$ and $(\rho+2)10$ are Wilf equivalent on $C_n$ for every $n$.\par\medskip
+\emph{Proof.} Before position $j$, inspect all occurrences of $\rho$ in the prefix already read. Let $h_j$ be the largest of their minimum letters, with value $-1$ if there is no occurrence. The sequence of thresholds is nondecreasing. A forbidden occurrence exists precisely when there are positions $j<k$ whose letters are both below $h_j$ and have the indicated strict order. For sufficiency, use an occurrence attaining $h_j$.
+
+Mark position $j$ if its letter is below $h_j$. Any candidate for a later threshold that uses a marked letter is at most that letter and hence smaller than a threshold already attained. Consequently, changing marked values while keeping each below its original threshold leaves both the thresholds and the marks unchanged. This follows inductively by reading the word from the left.
+
+In a word avoiding either of the two proposed patterns as well as $010$, every marked value occupies a single run. Once a value $x$ has been marked, all its later occurrences are marked. It cannot have occurred earlier at an unmarked position. The first increase of the threshold past $x$ must read a letter greater than $x$, giving a $010$ between the two copies. Between two marked copies of $x$, a larger letter is forbidden by $010$. A smaller letter would give a forbidden tail with the left or right copy of $x$, according to the direction.
+
+Keep the unmarked entries, the run boundaries and lengths, and the set of distinct marked values. Fill the runs from left to right. To avoid an increasing tail, use the largest unused value below the threshold of that run. To avoid a decreasing tail, use the smallest such value. At run $s$ the values originally assigned to runs $1$ through $s$ are all below the current threshold, and at most $s-1$ have been used. Both choices can therefore be completed.
+
+Each choice is forced. A more extreme available value left for a later run would make the forbidden tail. Conversely, the greedy choice precludes any forbidden tail starting in this run. A new entry lies below an earlier letter, so it satisfies its position bound. Equal marked letters are consecutive. Between two equal unmarked letters every new entry is below a threshold no larger than the right endpoint. No marked value is used at an unmarked position. Thus $010$ is still avoided, and the two unique fillings give inverse maps.
+
+Taking $\rho=00,01,10$ yields rows 2, 3 and 6 of Table 1. For row 8, delete the initial zeros. The positive suffix must avoid $201$ or $210$, respectively. Apply the same construction with $\rho=0$ and restore the zeros. The proof works with the original position indices throughout.
+
+
+\section*{5. Redistribution between segments}
+We prove the equivalence of $2021$ and $2120$. For a nonempty $010$-avoiding word $w$, write $x$ for the first letter and split at all $m$ occurrences of $x$.
+
+\[w=xB_1xB_2\cdots xB_m.\]
+The last segment is the whole suffix after the last $x$. Each earlier segment contains only letters smaller than $x$. Distinct segments use disjoint alphabets, since a letter repeated across a separating $x$ would be smaller than $x$ and produce $010$. Write $S_i$ for the set of letters in $B_i$ smaller than $x$.
+
+\par\medskip\noindent\textbf{Lemma 5.} The word $w$ avoids $2021$ exactly when each $B_i$ avoids $2021$ and, for all $i<j$, every member of $S_i$ exceeds every member of $S_j$. For $2120$, reverse the inequality between the sets.\par\medskip
+\emph{Proof.} If $y\in S_i$ and $z\in S_j$ with $i<j$ and $y<z$, take the two copies of $x$ flanking $B_i$. Together with $y$ and $z$ they give $xyxz$ of type $2021$. Interchanging the inequality gives $2120$. There are no ties between the sets.
+
+Conversely, suppose the forbidden pattern occurs. If its repeated maximum is $x$, the two smaller letters violate the condition between segments. Otherwise the two copies of its maximum $u$ are in the same segment, as is the letter between them. If the last letter is there as well, this is a forbidden occurrence within that segment. If it lies later, the segment containing $u$ is not the last one, and $u<x$. Both smaller letters are then below $x$ and violate the condition between segments. This proves both assertions.
+
+\subsection*{5.1. Construction and inversion}
+Start with a $2021$-avoider. Sort the union of the $S_i$ and distribute it in increasing order among the segments, giving each segment its original number of distinct small letters. In each segment replace the old small letters by the assigned ones in order-preserving fashion. Leave letters above $x$ fixed. Now recurse inside each segment, including the last. Empty segments are fixed.
+
+The preliminary relabelling preserves order within each segment, so the recursive inputs still avoid the source pattern. The recursion preserves each assigned alphabet. Lemma 5 gives avoidance of the target pattern, and the disjoint alphabets and upper bounds between consecutive copies of $x$ preserve avoidance of $010$. At any step every changed value is below its local first letter and occurs later. Thus the inversion bounds hold by induction.
+
+Distribute in decreasing order for the inverse. The construction commutes with strictly increasing changes of labels, since it uses only relative order, equality and set sizes. Induction on word length now inverts the operations within each segment. For example, the nonempty segments $43$ and $12$ in $0^5\,55\,43\,5\,12\,5$ become $21$ and $34$.
+
+
+\section*{6. An exact recurrence for the avoidance counts}
+We now give the finite part of the proof of Theorem 1. Fix $D=\{0,\ldots,11\}$ and a pattern $\tau$. For a prefix $w$ already avoiding both forbidden patterns, store the following three sets.
+
+\par\noindent\quad$\bullet$\quad $S$ is the set of letters occurring in $w$.
+\par\noindent\quad$\bullet$\quad $B$ consists of all $t\in D$ for which $wt$ completes a forbidden occurrence ending at the new position. This definition ignores the position bound for the hypothetical letter $t$.
+\par\noindent\quad$\bullet$\quad $P$ consists of all pairs $(z,t)\in D^2$ for which some two-letter subsequence $uv$ of $w$ satisfies $\operatorname{red}(uvzt)=\tau$.
+The empty prefix gives three empty sets and has weight one. At length $j$ append any $x$ in $\{0,\ldots,j\}$ outside $B$. Using the old sets on every right-hand side, form
+
+\[S'=S\cup\{x\},\]
+\[B'=B\cup\{u\in S\mid u<x\}\cup\{t\in D\mid (x,t)\in P\},\]
+\[P'=P\cup\{(z,t)\in D^2\mid \exists u\in S,\ \operatorname{red}(uxzt)=\tau\}.\]
+A new two-letter prefix of a prospective occurrence ends in $x$ and starts in $S$. A new three-letter prefix extends an old pair by $x$. The new restrictions for $010$ are precisely the smaller earlier letters. This proves the invariant by induction. After merging equal states by adding weights, the total at level $j$ is $A_j(\tau)$. The alphabet suffices through length $12$ because every letter at these lengths is smaller than $12$.
+
+\subsection*{6.1. The sixth proposed pair}
+On p. 1687 of [5] the two rows for $3012$ and $3201$ both end at $n=11$. Extending the recurrence by one step gives the first separation. To count words containing neither pattern, allow either pattern to complete a forbidden subsequence in the recurrence. Subtraction gives the two one-sided counts, and the remainder of $C_n$ gives the last column.
+
+\begin{center}
+\small Table 2. Joint occurrence of $3012$ and $3201$.\par\smallskip
+\begin{tabular}{lrrrr}
+\toprule
+$n$ & Neither & Only $3012$ & Only $3201$ & Both \\
+\midrule
+$8$ & 4,920 & 1 & 1 & 0 \\
+$9$ & 26,925 & 33 & 33 & 1 \\
+$10$ & 158,651 & 637 & 637 & 33 \\
+$11$ & 996,871 & 9,598 & 9,598 & 717 \\
+$12$ & 6,624,969 & 126,330 & 126,333 & 13,091 \\
+\bottomrule\end{tabular}\end{center}
+Neither pattern occurs through length $7$. The two avoidance counts at length $12$ are $6{,}624{,}969+126{,}333=6{,}751{,}302$ and $6{,}624{,}969+126{,}330=6{,}751{,}299$, respectively. Their difference is three.
+
+
+\section*{7. Why the difference is three}
+A smaller calculation isolates the source of the difference. Call a letter a record if it is at least as large as all preceding letters. Use every record, including ties. The nonempty gaps of nonrecords after successive records are called blocks in this section. A nonrecord value can never be a record elsewhere. An earlier record of that value would be separated from it by a larger letter, and a later record is impossible. A nonrecord value cannot occur in two blocks, since the intervening record would give $010$.
+
+Contract each run of equal letters in a block to one letter. Neither of the patterns under consideration can use a letter twice, so this preserves their presence. Rank all nonrecord values together from $1$ to $d$. We may assume $d\ge3$. For $1\le i\le r$, let $s_i$ be the contracted length of block $i$. Let $c_i$ count the nonrecord values strictly below the record preceding this block. Then $c_1\le\cdots\le c_r=d$. Put $t_i=|\{c_1,\ldots,c_i\}|$.
+
+The record before block $i$ has value at least $c_i+t_i$. Below it are zero, the $c_i$ nonrecord values, and at least $t_i-1$ distinct positive records. Its position exceeds its value. Accounting for the remaining letters and separating records gives
+
+\[n\ge c_i+t_i+1+\sum_{j=i}^{r}s_j+r-i.\qquad (1)\]
+Fix the records, the nonrecord alphabet and the original run lengths. A filling must use each rank, with adjacent ranks distinct, disjoint supports across blocks and no $010$ inside a block. Every entry of block $i$ is at most $c_i$. Conversely, these conditions suffice. The position bound follows from the preceding record. Two equal records cannot enclose a larger letter, and two equal nonrecords lie in the same block.
+
+For three selected ranks $x,y,z$ with the first in block $i$, the test for $3012$ is $x<y<z\le c_i$. The test for $3201$ is $y<z<x$. The preceding record can serve as the first letter of either occurrence. Conversely, in any such occurrence we can replace the first letter by the running maximum before its second letter, so the tests are exact.
+
+\subsection*{7.1. Enumerating the reduced cases}
+Let $m$ be the sum of the $s_i$. Enumerate $3\le d\le m$, $1\le r\le d$, $m+r+2\le12$, all compositions of $m$ into $r$ parts, and all positive nondecreasing capacity sequences ending at $d$ satisfying (1) for $n=12$. To fill a block, try the ranks up to its capacity. Disallow ranks used in earlier blocks, the preceding rank, and ranks previously followed by a larger rank in this block. Keep only words using all $d$ ranks. This is a finite calculation with $184$ nonempty cases and $2{,}292$ fillings. The routine in \texttt{reduced.py} implements exactly these steps.
+
+
+\section*{8. Two exceptional cases}
+For completeness, (1) is also sufficient for realizing any retained filling at the specified length. Use one positive record $c_i+t_i$ before each block, with no repetitions of the contracted letters beyond those in the filling. Choose the nonrecord alphabet from $1$ through $d+t_r$ by deleting the distinct record values. There are then exactly $c_i$ nonrecord values below record $i$. Pad the beginning with zeros. The bound (1) makes every positive record legal, and all lower entries are legal automatically.
+
+\begin{center}
+\small Table 3. Size of the reduced calculation for each length bound.\par\smallskip
+\begin{tabular}{lrrr}
+\toprule
+Upper bound & Cases & Fillings & Unbalanced cases \\
+\midrule
+8 & 5 & 15 & 0 \\
+9 & 15 & 51 & 0 \\
+10 & 36 & 179 & 0 \\
+11 & 82 & 633 & 0 \\
+12 & 184 & 2,292 & 2 \\
+\bottomrule\end{tabular}\end{center}
+For each fixed choice of records, alphabet and run lengths, the same list of reduced fillings applies. In $182$ cases the two one-sided cells have equal sizes. The remaining cases both have $c=(4,4)$ and are listed below. The last column counts the possible lifts of \emph{each} filling when $n\le12$.
+
+\begin{center}
+\small Table 4. The only imbalances among the reduced cases.\par\smallskip
+\begin{tabular}{lrrrrr}
+\toprule
+$s$ & Neither & Only $3012$ & Only $3201$ & Both & Lifts \\
+\midrule
+$(1,4)$ & 3 & 10 & 9 & 10 & 3 \\
+$(4,1)$ & 3 & 9 & 10 & 10 & 6 \\
+\bottomrule\end{tabular}\end{center}
+The record immediately before the first block must be at least $5$ and no earlier than position $6$. There must be at least five lower positions and one more record after it. Equality is forced, so $n=12$, the first five entries are zero, and the sixth is $5$. The nonrecord alphabet is $\{1,2,3,4\}$. All runs have length one. The second positive record $h$ is in position $7+s_1$ and ranges from $5$ to $6+s_1$. Thus the total difference in avoidance counts is
+
+\[3(9-10)+6(10-9)=3.\]
+\subsection*{8.1. An explicit matching}
+Fix each word in which both patterns occur or neither does. Match the two one-sided cells lexicographically within each fixed choice above. Before doing so in the exceptional cases, reserve $1\,|\,2434$ in the first row and $2414\,|\,3$ in the second. These are in the first and second one-sided cells, respectively. Pair the reserved words across the rows for $h=5,6,7$. The only unpaired words are
+
+\[0^5\,5\,2\,4\,1\,4\,h\,3,\qquad h\in\{8,9,10\}.\]
+They avoid $3012$ and contain $3201$. This pairing is asserted only through length $12$.
+
+
+\section*{9. Separating the strong classes}
+Let $N_{n,k}(\tau)$ be the coefficient of $q^k$ in $F_{n,\tau}(q)$. In this section write $u_\tau=N_{10,1}(\tau)$ and $v_\tau=N_{10,2}(\tau)$. The full set of separating values is in the appendix.
+
+\emph{Proof of Theorem 1.} The redundant patterns have $A_{12}=|C_{12}|=6{,}890{,}723$. The remaining $60$ patterns give exactly $52$ different counts at length $12$, all smaller. Equal counts occur precisely within the eight pairs of Table 1, which Sections 3 to 5 prove equivalent at every length. Distinct counts exclude equivalence. This proves completeness, and the two one-sided cells of Table 2 give the minimality witness $3012,3201$.
+
+\emph{Proof of Theorem 2.} Strong equivalence implies ordinary equivalence by setting $q=0$. Reversal preserves every coefficient for two pairs by Proposition 3. All members of the redundant class have the constant polynomial $|C_n|$. The following table splits the other six ordinary pairs.
+
+\begin{center}
+\small Table 5. Counts of one and two occurrences at length 10.\par\smallskip
+\begin{tabular}{lrr}
+\toprule
+Patterns & $(u,v)$ for the first & $(u,v)$ for the second \\
+\midrule
+$0211,\ 0212$ & $(0,1915)$ & $(0,2152)$ \\
+$0312,\ 0321$ & $(0,767)$ & $(0,762)$ \\
+$2021,\ 2120$ & $(2200,1140)$ & $(2201,1139)$ \\
+$2201,\ 2210$ & $(3285,801)$ & $(3286,800)$ \\
+$2301,\ 2310$ & $(2116,1364)$ & $(2116,1365)$ \\
+$3201,\ 3210$ & $(492,159)$ & $(493,159)$ \\
+\bottomrule\end{tabular}\end{center}
+Thus there are $59$ strong classes. In the appendix the values $2u_\tau+v_\tau$ are distinct on the $59$ representatives, including the redundant class with value zero. Two coefficients at this one length therefore suffice.
+
+For $3012$ and $3201$ the polynomials agree up to length $9$. They are constant up to length $7$, then equal $4921+q$ and $26958+29q+5q^2$ at lengths $8$ and $9$. At length $10$ they are, respectively,
+
+\[159288+492q+160q^2+8q^3+10q^4,\]
+\[159288+492q+159q^2+10q^3+9q^4.\]
+The difference is $q^2(1-q)^2$, proving minimality. At length $10$ no fixed single coefficient suffices. For degrees $0,1$ use this same pair. For degree $2$ use $3201,3210$. For every degree at least $3$ use $3021,3120$. Both have coefficients $9,9$ at degrees $3,4$ and vanish thereafter, whereas their coefficients of $q$ are $471$ and $469$.
+
+
+\section*{10. A single moment suffices}
+For each positive integer $r$ consider the unnormalized power moment at length $10$.
+
+\[M_r(\tau)=\sum_{e\in C_{10}}X_\tau(e)^r=\sum_{k=1}^{210} k^r N_{10,k}(\tau).\]
+The upper limit is the number of choices of four positions among ten.
+
+\par\medskip\noindent\textbf{Theorem 6.} Fix any integer $r\ge2$. Two patterns of length four are strongly Wilf equivalent if and only if their values of $M_r$ are equal. This fails for $r=1$. Equality of $M_2-M_1$ is also sufficient and necessary.\par\medskip
+\emph{Proof.} A strong equivalence gives equality of every moment. For the converse we give finite checks on the complete coefficient lists, followed by an induction on $r$. In a coefficient list, missing final entries are zero. For each $r$ from $2$ to $78$ the $59$ power sums on representatives are pairwise distinct. This is checked with exact integer arithmetic.
+
+Read the coefficient lists starting at degree $210$ and ending at degree $0$. Sort them lexicographically in increasing order. For two adjacent lists $a,b$ in this order let
+
+\[D_r(j)=\sum_{k=j}^{210} k^r(b_k-a_k),\qquad 1\le j\le210.\]
+At $r=79$ all $58$ adjacent pairs satisfy $D_{79}(j)\ge0$ for every $j$, with $D_{79}(1)>0$. This is the second finite check. Changing the order of finite summation gives
+
+\[D_{r+1}(j)=jD_r(j)+\sum_{t=j+1}^{210}D_r(t).\]
+Indeed, a term at index $k$ occurs with multiplier $j+(k-j)=k$. Consequently the same weak inequalities and the strict inequality at $j=1$ hold at the next exponent. Induction proves strict increase of the moments in this order for every integer $r\ge79$. The cutoff is merely a sufficient one for this argument.
+
+Finally, the $59$ values of $M_2-M_1$ are also pairwise distinct by the coefficient lists. This statistic counts ordered pairs of distinct occurrences in the same sequence, with overlap allowed. By Section 9, $3012$ and $3201$ both have first moment $876$ but have second moments $1364$ and $1362$. Thus the first moment fails.
+
+\subsection*{10.1. What is being tested}
+The test concerns one fixed length and one fixed exponent for both patterns. For example, one may compare only the sums of squared occurrence counts. The result does not require comparing multiple lengths or an unbounded list of moments. Length $10$ is optimal even if the entire distribution is available at every smaller length.
+
+
+\section*{11. Verification of the finite tests}
+\subsection*{11.1. Coefficients by position choices}
+For a prefix $w$ and a tuple $v$ of at most four letters, let $R_w(v)$ count subsequences of $w$ chosen by position, of length $4-|v|$, that give type $\tau$ after appending $v$. Thus $R_w(\varnothing)=X_\tau(w)$, and $R_w(v)$ for $|v|=4$ is the indicator of $\operatorname{red}(v)=\tau$. Shorter tuples start with count zero. For $|v|<4$ the recurrence is
+
+\[R_{wx}(v)=R_w(v)+R_w(xv).\]
+The two summands skip and use the new position, respectively. Extend prefixes only when $010$ remains absent and the position bound is satisfied. At the end accumulate $q^{R_w(\varnothing)}$ once for each permitted word. This computes every coefficient, including the constant term.
+
+At length $10$ the counters stored before the final step have at most $2^9=512$ position choices, so base $1024$ prevents carries. To recover a full polynomial by a single evaluation, use $q=10^7$. Each coefficient is at most $10!<10^7$. The uniqueness of the resulting digits is verified in Lean. All arithmetic is on natural numbers.
+
+\subsection*{11.2. Reproducibility}
+The accompanying Lean 4 development uses only \texttt{Init}. The definitions use ordinary sublists for avoidance and skip-or-take recursion for multiplicities. The proofs connect the finite recurrences to these definitions, check the numerical certificates by kernel reduction and establish the all-length equivalences. Its main declarations are \texttt{Wilf.Quad.classification}, \texttt{Wilf.Quad.strong\_classification} and \texttt{Wilf.Quad.power\_criterion}.
+
+The alternative matching in Sections 7 and 8 has its own exhaustive Python check. The Lean proof of the first difference uses a recurrence with unfinished suffixes of lengths one, two and three. A separate program enumerates all $159{,}958$ members of $C_{10}$ and their $210$ choices of four positions. It compares the polynomials with the supplied coefficient lists and repeats the finite checks in Theorem 6.
+
+\subsection*{References}
+\par\noindent\hangindent=1.6em\hangafter=1 [1] S. Corteel, M. A. Martinez, C. D. Savage and M. Weselcouch. Patterns in inversion sequences I. \emph{Discrete Math. Theor. Comput. Sci.} \textbf{18} (2) (2016).
+\par\noindent\hangindent=1.6em\hangafter=1 [2] T. Mansour and M. Shattuck. Pattern avoidance in inversion sequences. \emph{Pure Math. Appl.} \textbf{25} (2), 157-176 (2016).
+\par\noindent\hangindent=1.6em\hangafter=1 [3] L. Hong and R. Li. Length-four pattern avoidance in inversion sequences. \emph{Electron. J. Combin.} \textbf{29} (4) (2022).
+\par\noindent\hangindent=1.6em\hangafter=1 [4] B. Testart. Completing the enumeration of inversion sequences avoiding one or two patterns of length 3. \emph{Electron. J. Combin.} \textbf{32} (4) (2025).
+\par\noindent\hangindent=1.6em\hangafter=1 [5] G. Y{\i}ld{\i}r{\i}m. Enumeration of inversion sequences avoiding 010 and some patterns of length four. \emph{Hacet. J. Math. Stat.} \textbf{55} (4), 1677-1687 (2026). \href{https://doi.org/10.15672/hujms.1785478}{DOI 10.15672/hujms.1785478}.
+
+\section*{Appendix. The complete separation table}
+The $60$ nonredundant patterns are listed in lexicographic order, down the left half first. Here $A=A_{12}$, $u=N_{10,1}$ and $v=N_{10,2}$. The $15$ redundant patterns listed in Section 2 share the values $A=6{,}890{,}723$ and $u=v=0$.
+
+\begin{center}\small\setlength{\tabcolsep}{6pt}\begin{tabular}{lrrr@{\qquad}lrrr}\toprule
+Pattern & $A$ & $u$ & $v$ & Pattern & $A$ & $u$ & $v$\\\midrule
+\texttt{0000} & 3,806,339 & 39,587 & 769 & \texttt{1200} & 5,971,263 & 4,335 & 2,613\\
+\texttt{0001} & 812,666 & 2,397 & 3,001 & \texttt{1202} & 5,879,396 & 3,617 & 4,509\\
+\texttt{0011} & 297,829 & 7,016 & 1,824 & \texttt{1203} & 3,836,752 & 4,512 & 7,935\\
+\texttt{0012} & 4,084 & 15 & 36 & \texttt{1220} & 5,374,913 & 6,268 & 5,355\\
+\texttt{0021} & 208,012 & 2,047 & 4,642 & \texttt{1230} & 5,024,621 & 4,654 & 6,144\\
+\addlinespace[2pt]
+\texttt{0111} & 3,176,982 & 5,528 & 10,760 & \texttt{1302} & 5,948,939 & 1,702 & 2,665\\
+\texttt{0112} & 423,377 & 0 & 10 & \texttt{1320} & 5,948,864 & 1,777 & 2,658\\
+\texttt{0122} & 1,208,525 & 64 & 2,389 & \texttt{2001} & 6,468,579 & 2,354 & 869\\
+\texttt{0123} & 120,764 & 0 & 18 & \texttt{2011} & 6,521,248 & 2,093 & 821\\
+\texttt{0132} & 974,427 & 0 & 594 & \texttt{2012} & 6,624,431 & 1,664 & 830\\
+\addlinespace[2pt]
+\texttt{0211} & 4,213,597 & 0 & 1,915 & \texttt{2013} & 5,399,090 & 3,951 & 4,892\\
+\texttt{0212} & 4,213,597 & 0 & 2,152 & \texttt{2021} & 6,489,096 & 2,200 & 1,140\\
+\texttt{0213} & 764,374 & 0 & 8 & \texttt{2031} & 5,946,475 & 2,805 & 3,111\\
+\texttt{0221} & 2,819,947 & 0 & 3,897 & \texttt{2100} & 6,538,642 & 2,042 & 786\\
+\texttt{0231} & 2,536,077 & 0 & 644 & \texttt{2101} & 6,659,307 & 1,247 & 857\\
+\addlinespace[2pt]
+\texttt{0312} & 4,519,321 & 0 & 767 & \texttt{2102} & 6,624,431 & 1,664 & 830\\
+\texttt{0321} & 4,519,321 & 0 & 762 & \texttt{2103} & 5,399,189 & 3,968 & 4,942\\
+\texttt{1000} & 6,323,876 & 4,340 & 1,669 & \texttt{2110} & 6,460,361 & 2,373 & 886\\
+\texttt{1001} & 6,278,750 & 5,095 & 1,780 & \texttt{2120} & 6,489,096 & 2,201 & 1,139\\
+\texttt{1002} & 4,697,007 & 4,270 & 5,809 & \texttt{2130} & 5,946,200 & 2,924 & 3,015\\
+\addlinespace[2pt]
+\texttt{1011} & 6,303,056 & 4,646 & 1,920 & \texttt{2201} & 6,333,090 & 3,285 & 801\\
+\texttt{1012} & 4,766,681 & 4,545 & 7,153 & \texttt{2210} & 6,333,090 & 3,286 & 800\\
+\texttt{1022} & 4,064,995 & 10,824 & 11,083 & \texttt{2301} & 6,357,166 & 2,116 & 1,364\\
+\texttt{1023} & 2,347,272 & 6,657 & 11,348 & \texttt{2310} & 6,357,166 & 2,116 & 1,365\\
+\texttt{1032} & 3,628,123 & 6,423 & 10,335 & \texttt{3012} & 6,751,302 & 492 & 160\\
+\addlinespace[2pt]
+\texttt{1100} & 5,978,257 & 8,061 & 504 & \texttt{3021} & 6,756,082 & 471 & 155\\
+\texttt{1101} & 6,303,056 & 4,646 & 1,920 & \texttt{3102} & 6,750,108 & 493 & 160\\
+\texttt{1102} & 3,629,922 & 8,335 & 9,908 & \texttt{3120} & 6,757,282 & 469 & 156\\
+\texttt{1110} & 5,713,839 & 10,009 & 2,224 & \texttt{3201} & 6,751,299 & 492 & 159\\
+\texttt{1120} & 4,651,216 & 9,069 & 7,135 & \texttt{3210} & 6,751,299 & 493 & 159\\
+\bottomrule\end{tabular}\end{center}
+The files \texttt{table1.tsv} and \texttt{hist10.tsv} supply all nonredundant avoidance counts through length $12$ and all $75$ occurrence polynomials at length $10$, respectively. The original rows from [5] are identified by their page and last published length.
+
+
+\end{document}

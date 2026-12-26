@@ -1,0 +1,16 @@
+[03_ordinary]
+DP and printed table agree.
+Independent permutation test through n=8 passed.
+Direct check through n=12 passed. 6890723 6751302 6751299
+0 words 1 directed tests 16
+1 words 1 directed tests 16
+2 words 2 directed tests 32
+3 words 5 directed tests 80
+4 words 15 directed tests 240
+5 words 53 directed tests 846
+6 words 215 directed tests 3412
+7 words 979 directed tests 15384
+8 words 4922 directed tests 76218
+9 words 26992 directed tests 409690
+All finite checks passed.
+[safe_lean] status=OK exit=0 elapsed=21.05s PeakJobMemoryUsed=27.16MB PeakProcessMemoryUsed=27.16MB limit=4096MB

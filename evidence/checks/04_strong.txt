@@ -1,0 +1,17 @@
+[04_strong]
+n=0 clean=1 checked
+n=1 clean=1 checked
+n=2 clean=2 checked
+n=3 clean=5 checked
+n=4 clean=15 checked
+n=5 clean=53 checked
+n=6 clean=215 checked
+n=7 clean=979 checked
+n=8 clean=4922 checked
+n=9 clean=26992 checked
+n=10 clean=159958 checked
+All 75 polynomials agree. Distinct positive power sums at r=2..78.
+Verified all 58 adjacent tail inequalities at r=79 and strict totals.
+59 classes by full histogram, by the pair (N1,N2), and by 2*N1+N2.
+No single multiplicity suffices at n=10 (independent finite check).
+[safe_lean] status=OK exit=0 elapsed=3.44s PeakJobMemoryUsed=11.04MB PeakProcessMemoryUsed=11.04MB limit=4096MB

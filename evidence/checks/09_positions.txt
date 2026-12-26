@@ -1,0 +1,24 @@
+[09_positions]
+1,000,000 at n=12, 19.6s
+2,000,000 at n=12, 40.0s
+3,000,000 at n=12, 61.1s
+4,000,000 at n=12, 82.2s
+5,000,000 at n=12, 104.0s
+6,000,000 at n=12, 125.5s
+n=0  clean=1  choices=0
+n=1  clean=1  choices=0
+n=2  clean=2  choices=0
+n=3  clean=5  choices=0
+n=4  clean=15  choices=15
+n=5  clean=53  choices=265
+n=6  clean=215  choices=3225
+n=7  clean=979  choices=34265
+n=8  clean=4922  choices=344540
+n=9  clean=26992  choices=3400992
+n=10  clean=159958  choices=33591180
+n=11  clean=1016784  choices=335538720
+n=12  clean=6890723  choices=3410907885
+elapsed=145.2s
+All available avoidance counts and all coefficients through n=10 agree.
+All 975 distributions match histograms.json.
+[safe_lean] status=OK exit=0 elapsed=145.52s PeakJobMemoryUsed=16.93MB PeakProcessMemoryUsed=16.93MB limit=4096MB

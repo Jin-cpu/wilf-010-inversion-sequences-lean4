@@ -1,0 +1,195 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>避免 010 的逆序列｜长度四模式的 Wilf 分类</title>
+<style>
+@page {size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--navy:#152c42;--ink:#192e40;--teal:#00675e;--tint:#edf6f3;--rust:#9d422b;--line:#c6d6db}
+body{margin:0;color:var(--ink);font:11.3pt/1.75 'Microsoft YaHei',sans-serif;-webkit-print-color-adjust:exact}
+section{width:210mm;height:296.7mm;position:relative;padding:16mm 19mm 17mm;break-after:page;background:white}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#526778;font-size:9pt;letter-spacing:1px}
+header{border-top:2px solid var(--teal);padding-top:7px;margin-bottom:19px}
+header strong{color:var(--teal)}
+footer{position:absolute;bottom:11mm;left:19mm;right:19mm;border-top:1px solid var(--line);padding-top:6px}
+h1,h2,h3{color:var(--navy);margin:0;line-height:1.38}
+h1{font-size:25pt;letter-spacing:.65px;margin-top:13px}
+h2{font-size:20.5pt;margin-bottom:14px}
+h3{font-size:13.2pt;color:var(--teal);margin:17px 0 6px}
+p{margin:6px 0 9px;text-align:justify}
+code{font: 0.99em Consolas,monospace;letter-spacing:.28px}
+b,strong{color:var(--navy)}
+i,.eq{font:italic 1.08em Cambria,'Times New Roman',serif}
+sub,sup{font:0.77em Cambria,serif;line-height:0}
+.eq{margin:12px 0;text-align:center;font-size:14.6pt;line-height:1.5;letter-spacing:.25px;color:var(--navy)}
+.box{padding:10px 14px;border-left:3px solid var(--teal);background:var(--tint);margin:12px 0 15px;line-height:1.7}
+.box b{color:var(--teal)}
+.rust{color:var(--rust)}
+.lead{color:var(--teal);font-size:12.2pt;margin:9px 0}
+table{width:100%;border-collapse:collapse;line-height:1.46;margin:10px 0 13px;font-size:10.5pt;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:5px 9px;border-bottom:1px solid #d6e2e4}
+th{color:white;background:var(--navy);font-weight:normal}
+tr:nth-child(odd) td{background:#f1f6f7}
+small,.note{color:#486174;font-size:9.7pt;line-height:1.65}
+.chip{color:var(--teal);font-weight:bold}
+.row{display:flex;gap:15px;justify-content:space-between}
+.row table{width:49%;font-size:10.5pt}
+.row th,.row td{padding:4px 7px}
+.row td:nth-child(2),.row th:nth-child(2),.num td:not(:first-child),.num th:not(:first-child){text-align:right}
+a{color:var(--teal);text-decoration:underline;text-decoration-thickness:.6px}
+@media screen{body{background:#e6ecef}section{margin:15px auto;box-shadow:0 3px 18px #c9d5d8}}
+section:nth-of-type(-n+4){font-size:11.75pt;line-height:1.8}
+section:nth-of-type(-n+4) h3{margin-top:19px}
+section:first-of-type td{padding-block:7px}
+.row th,.row td{padding:2px 7px;line-height:1.37}
+.row table{font-size:10.25pt}
+section:nth-of-type(3), section:nth-of-type(4){font-size:11.4pt;line-height:1.735}
+section:nth-of-type(4) h3{margin-top:15px}
+
+section:nth-of-type(n+7){font-size:11.05pt;line-height:1.71}
+section:nth-of-type(n+7) h3{margin-top:14px}
+section:nth-of-type(n+7) .eq{font-size:13.2pt;margin:8px 0}
+section:nth-of-type(7) h3{margin-top:11px}
+section:nth-of-type(7) p{margin:5px 0 7px}
+section:nth-of-type(8) table{line-height:1.35}
+section:nth-of-type(8) td{padding-block:4px}
+section:nth-of-type(10) table{font-size:10pt}
+section:nth-of-type(10) td{padding-block:6px}
+.ref{font:10.1pt/1.45 Cambria,serif;padding-left:20px;text-indent:-20px;margin:6px 0}
+.author{font:11pt/1.4 Cambria,serif}
+td code{white-space:nowrap}
+</style><body><section><header><strong>组合数学　 /　分类定理</strong><span>WILF 等价　 ·　 010</span></header><h1>避免 010 的逆序列<br>长度四模式的 Wilf 分类</h1>
+<p class="lead">六对候选中五对成立，一对在长度 12 首次分离。出现次数分布给出更细分类。</p>
+<p>逆序列是满足 <i>0 ≤ e<sub>i</sub> &lt; i</i> 的整数序列 <i>e</i>。把一个子序列的不同值从小到大依次换成 <code>0,1,2,…</code>，所得的字称为它的模式。所取位置无须连续。例如，出现 <code>010</code> 意味着存在 <i>i &lt; j &lt; k</i> 使 <i>e<sub>i</sub> = e<sub>k</sub> &lt; e<sub>j</sub></i>。位置从 1 开始，空字计入长度 0。</p>
+<p>记 <i>A<sub>n</sub>(τ)</i> 为同时避免 <code>010</code> 和 <i>τ</i> 的长度 <i>n</i> 逆序列数。若两个模式对每个 <i>n</i> 都给出相同计数，就称它们在此限制下 Wilf 等价。</p>
+<div class="box"><b>分类定理</b>　全部 75 个标准化长度四模式恰分成 <b>53 个等价类</b>。其中 15 个自身含 <code>010</code> 的模式构成一类。余下 60 个分成 44 个单元素类和 8 个双元素类。仅比较 <i>A<sub>12</sub></i> 就能判定等价，且 12 是达到这一性质的最小长度。</div>
+<h3>八个双元素类</h3>
+<table><tr><th>模式对</th><th>证明方法</th><th>正文</th></tr>
+<tr><td><code>1101 ↔ 1011</code>　<code>2012 ↔ 2102</code></td><td>反转最外层区间</td><td>第 2 页</td></tr>
+<tr><td><code>0211 ↔ 0212</code></td><td>交换重复规则</td><td>第 2 页</td></tr>
+<tr><td><code>2201 ↔ 2210</code>　<code>2301 ↔ 2310</code></td><td>按前缀阈值重填</td><td>第 3 页</td></tr>
+<tr><td><code>3201 ↔ 3210</code>　<code>0312 ↔ 0321</code></td><td>按前缀阈值重填</td><td>第 3 页</td></tr>
+<tr><td><code>2021 ↔ 2120</code></td><td>在各段间重分配小值</td><td>第 4 页</td></tr></table>
+<p>我们独立复算了 Yıldırım [1] 表 1 的 57 行、596 项数值，全部准确。本文补入 <code>1022</code>、<code>1032</code>、<code>1203</code>，并解决该文第 1685 页列出的六对候选。其中两对区间反转、两对以 <code>22</code> 或 <code>23</code> 开头的重填，以及 <code>2021 / 2120</code> 都成立。余下一对 <code>3012 / 3201</code> 在长度 12 首次分离，见第 5、7 页。</p>
+<p><code>0211 / 0212</code>、<code>0312 / 0321</code> 已见 [1] 的定理 1.6、引理 1.9。后者引用 Testart [2]。我们给出自足证明，并由同一构造得到 <code>3201 / 3210</code>。第 6 页列出分类表。</p>
+<p class="note">第 8、9 页证明按出现次数分布共有 59 类。两项分类的 Lean 4 证明与复核说明见第 10 页。本文为研究稿，未经同行评审。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>01　/　10</span></footer></section>
+<section><header><strong>组合数学　 /　区间结构</strong><span>WILF 等价　 ·　 010</span></header><h2>区间反转与重复规则</h2>
+<h3>1　相同端点之间的结构</h3>
+<p>设 <i>w</i> 避免 <code>010</code>。对每个出现过的值 <i>x</i>，把它从首次出现到末次出现的位置区间记为 <i>J<sub>x</sub></i>。其中的其他值都小于 <i>x</i>，否则两个 <i>x</i> 与中间的大值构成 <code>010</code>。</p>
+<p>两个不同值的区间不可能交错。若交错，较小者的两次出现之间必有较大者。于是各区间只会嵌套或分离，按包含关系取极大区间，就得到连续覆盖整个字的分块。每个值的所有出现都落在同一块中。</p>
+<div class="box"><b>反转引理</b>　对任何首尾相同的模式 <i>τ</i>，反转每个极大块，能把 <i>τ</i> 的出现逐个对应到逆序模式 <i>rev(τ)</i> 的出现。</div>
+<p><b>证明。</b> 极大块以某个 <i>x</i> 开始并以 <i>x</i> 结束。若块始于位置 <i>j</i>，则块内每个值都至多为 <i>x &lt; j</i>。反转后仍满足位置上界。由于 <code>010</code> 反转不变，块内不会出现它，两个相同端点也不可能跨块。极大块的边界保持不变，故变换为对合。</p>
+<p>首尾相等的子序列整体处于同一块内。反转该块并以相反顺序读取所选位置，得到反向模式。再反转一次恢复原来的位置选择，因此出现次数也保持。由此得到 <code>1101 ↔ 1011</code> 与 <code>2012 ↔ 2102</code>，并涵盖任意正整数 <i>a,b</i> 的 <code>1</code><sup>a</sup><code>01</code><sup>b</sup> 与 <code>1</code><sup>b</sup><code>01</code><sup>a</sup>。</p>
+<p class="note">例　<code>00 | 2122 ↔ 00 | 2212</code>。右边末块是左边末块的反向。最外层的 0 块不动。</p><h3>2　从重复最大值到重复末值</h3>
+<p>避免 <code>010</code> 的非空逆序列以一段零开头，其余各项均为正。因此，避免 <code>0211</code> 或 <code>0212</code> 分别等价于正数部分避免 <code>100</code> 或 <code>101</code>。</p>
+<p>在第一类中，若重复一个非最大正值 <i>x</i>，任取已出现的较大值。若它在首次 <i>x</i> 之前则形成 <code>100</code>，若在其后则形成 <code>010</code>。重复当前最大值总合法。第二类中，两次 <i>x</i> 之间既不能有较大值也不能有较小值，故只能重复末值。重复末值不会制造新的禁型。</p>
+<p>保持初始零段和每个新值的首次出现位置及其数值。其余位置在第一类重复最大值，在第二类重复末值。新值不可能作为这三种禁型的重复末项，旧值自动满足位置上界。两种读取互逆，得 <code>0211 ↔ 0212</code>。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>02　/　10</span></footer></section>
+<section><header><strong>组合数学　 /　阈值重填</strong><span>WILF 等价　 ·　 010</span></header><h2>用前缀阈值统一四对模式</h2>
+<p>把下表每行的两个模式写成相同的开头，再接两个低于某一阈值的不同数字。对位置 <i>j</i>，只用它之前的前缀计算阈值 <i>h<sub>j</sub></i>，空集最大值约定为 −1。表中 <i>u,v</i> 依次出现在前缀中。最后一行先删去初始零段，只在正数部分操作。</p>
+<table><tr><th>上升尾 / 下降尾</th><th>开头条件</th><th>阈值 <i style="color:white">h<sub>j</sub></i></th></tr>
+<tr><td><code>2201 / 2210</code></td><td><i>u = v</i></td><td>所有这类 <i>v</i> 的最大值</td></tr>
+<tr><td><code>2301 / 2310</code></td><td><i>u &lt; v</i></td><td>所有这类 <i>u</i> 的最大值</td></tr>
+<tr><td><code>3201 / 3210</code></td><td><i>u &gt; v</i></td><td>所有这类 <i>v</i> 的最大值</td></tr>
+<tr><td><code>0312 / 0321</code></td><td>一个正值 <i>v</i></td><td>已读正值的最大值</td></tr></table>
+<p>标记所有满足 <i>w<sub>j</sub> &lt; h<sub>j</sub></i> 的位置。阈值单调不减。一个禁型出现，等价于存在 <i>j &lt; k</i>，两个尾值都小于 <i>h<sub>j</sub></i>，且按该行指定的方向严格排列。取达到最大阈值的开头即可证明充分性。</p>
+<h3>3　标记位置的结构</h3>
+<p><b>阈值只取决于未标记项。</b> 表中每个候选阈值至多为参与开头的任一数字。若使用某个已标记项，所得候选值比标记当时的阈值还小，不能提高纪录。故只要每个标记位置的新值仍低于原阈值，逐步扫描得到的阈值和标记就不变。</p>
+<p><b>每个标记值只占一个连续段。</b> 某个值 <i>x</i> 一旦被标记，以后再出现都被标记。它也不能先未标记后被标记，因为阈值首次超过 <i>x</i> 时新读到的值必大于 <i>x</i>，从而产生 <code>010</code>。两个被标记的 <i>x</i> 之间不能有较大值。若有较小值，取它和前一个或后一个 <i>x</i> 就会构成所禁方向的尾部。因此同值位置连续。</p>
+<h3>4　重填构造</h3>
+<p>保留标记段的分界与长度，收集其不同值。依次填段时，从尚未使用且低于该段阈值的值中取最大者，即得避免上升尾的填法。若不取最大者，遗漏的较大候选以后出现，就与本段构成上升尾。取最小者同理对应避免下降尾。</p>
+<p>两种选择都能进行到底。到第 <i>s</i> 段时，原来的前 <i>s</i> 个段值都低于当前阈值，至多 <i>s−1</i> 个已用。新值低于某个更早的数，故满足位置上界。标记值同段连续，未标记的相同端点之间，任何新填值都小于或等于端点，因为阈值不超过右端点的值。故仍避免 <code>010</code>。两种唯一填法互逆。</p><p class="note">例　对 <code>2201 / 2210</code>，有 <code>00003325541 ↔ 00003315524</code>。三个标记段的阈值依次是 3、5、5。这里的论证也适用于任意固定的非空开头模式，只要两个尾值都严格小于开头的每个值。取前缀中该模式各次出现的最小值之最大值即可。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>03　/　10</span></footer></section>
+<section><header><strong>组合数学　 /　分段重标</strong><span>WILF 等价　 ·　 010</span></header><h2>分段重标给出 2021 与 2120 的双射</h2>
+<p>考虑任意非空的 <code>010</code> 避免字。以首字母 <i>x</i> 的全部 <i>m</i> 次出现为界，把它唯一地写成</p>
+<div class="eq">w = x B<sub>1</sub> x B<sub>2</sub> ⋯ x B<sub>m</sub> .</div>
+<p>末段 <i>B<sub>m</sub></i> 是最后一个 <i>x</i> 之后的整个后缀。此前各段都只含小于 <i>x</i> 的值。各段的字母集合两两不交，因为重复的小值不能跨过一个 <i>x</i>。令 <i>S<sub>i</sub></i> 为第 <i>i</i> 段中所有小于 <i>x</i> 的不同值组成的集合。</p>
+<div class="box"><b>分解判据</b>　避免 <code>2021</code> 当且仅当每段内部都避免它，且对任意 <i>i &lt; j</i>，<i>S<sub>i</sub></i> 中每个值都大于 <i>S<sub>j</sub></i> 中每个值。对 <code>2120</code>，将“大于”改为“小于”。空集不施加条件。</div>
+<p><b>必要性。</b> 若前段有 <i>y</i>，后段有 <i>z</i>，且 <i>y &lt; z &lt; x</i>，取前段左侧与右侧的两个 <i>x</i>，即可读出 <i>x y x z</i>，即 <code>2021</code>。反向不等式产生 <code>2120</code>。</p>
+<p><b>充分性。</b> 若禁型的重复最大值是 <i>x</i>，两个较小值会违反段间条件。若重复最大值是 <i>u ≠ x</i>，它的两次出现以及夹在中间的项都在同一段内。禁型的最后一项若在该段内便与段内假设冲突。若在后段，原段必非末段，因此 <i>u &lt; x</i>，禁型的两个小值都小于 <i>x</i>，又与段间条件冲突。这证明了两个方向的判据。</p>
+<h3>5　构造与逆变换</h3>
+<p>从避免 <code>2021</code> 的字出发，把所有 <i>S<sub>i</sub></i> 合并，按升序依次向各段分配原来那么多个不同值。每段内按大小次序一一替换，保持大于 <i>x</i> 的值不动。然后在各段内部递归执行同一操作。空段直接返回。</p>
+<p>每次替换在本段内保序，故递归前仍满足本段的原避型条件。递归不改变该段的值集，因而分解判据给出目标避型。段内仍避免 <code>010</code>，不同段没有共同值，且被 <i>x</i> 包围的各段仍小于 <i>x</i>。所有改动都发生在首字母之后，改入的值小于当层首字母，位置约束自动成立。</p>
+<p>逆向以降序分配各段的值集，段内仍按相对大小替换。因为递归只用相对次序，它与任意严格保序重标可交换。由段长归纳可知，两次操作互逆。</p>
+<h3>一个保留重复位置的例子</h3><div class="eq"><code>00000 5 5 43 5 12 5　↔　00000 5 5 21 5 34 5</code></div><p>略去初始零段后，围绕 5 的四段依次为空、<code>43</code>、<code>12</code>、空。原来两个非空段各用两个值。把小值集合改按升序分配，同时保留各段内部的大小次序，就得到 <code>21</code> 和 <code>34</code>。一般地，变换还保持任意两个位置的取值是否相等。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>04　/　10</span></footer></section>
+<section><header><strong>组合数学　 /　精确计数</strong><span>WILF 等价　 ·　 010</span></header><h2>第六对的最小反例与分类的完备性</h2>
+<p>文献 [1] 的表 1 为 <code>3012</code> 和 <code>3201</code> 分别列出截至长度 11 的相同计数。再增加一项，两个序列即分离。下表中“仅含”与“均含”都以已避免 <code>010</code> 为前提。</p>
+<table class="num"><tr><th>长度</th><th>均不含</th><th>仅含 3012</th><th>仅含 3201</th><th>均含</th></tr>
+<tr><td>8</td><td>4,920</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>9</td><td>26,925</td><td>33</td><td>33</td><td>1</td></tr>
+<tr><td>10</td><td>158,651</td><td>637</td><td>637</td><td>33</td></tr>
+<tr><td>11</td><td>996,871</td><td>9,598</td><td>9,598</td><td>717</td></tr>
+<tr><td>12</td><td>6,624,969</td><td>126,330</td><td>126,333</td><td>13,091</td></tr></table>
+<div class="box"><b>长度 12 的分离。</b>　避免 <code>3012</code> 的数量为 6,624,969 + 126,333 = <b>6,751,302</b>。避免 <code>3201</code> 的数量为 6,624,969 + 126,330 = <b>6,751,299</b>。差为 3。长度 1 至 7 均未出现这两个模式，相应计数依次为 1、2、5、15、53、215、979。</div>
+<h3>6　对每个四位模式使用同一递推</h3>
+<p>固定长度上限 12、字母表 <i>D = {0,…,11}</i> 和模式 <i>τ</i>。对合法前缀记录三组信息。<i>S</i> 为已出现的值，<i>F</i> 为会完成某种禁型的末值集合，<i>P</i> 为能接在某个已读二元子序列后形成 <i>τ</i> 的有序值对集。初态三者皆空，权重为 1。</p>
+<p>对于长度 <i>j</i> 的前缀，依次尝试 <i>x ∈ {0,…,j} ∖ F</i>。所有右端使用更新前的状态，<i>std</i> 表示按相对大小标准化。</p>
+<div class="eq" style="font-size:12.5pt;line-height:1.85">S′ = S ∪ {x}<br>F′ = F ∪ {u ∈ S : u &lt; x} ∪ {t ∈ D : (x,t) ∈ P}<br>P′ = P ∪ {(z,t) ∈ D² : ∃ u ∈ S, std(u,x,z,t) = τ}</div>
+<p>新形成的禁型前缀必须以当前位置结尾。新增 <code>010</code> 的前两项形如 <i>u,x</i> 且 <i>u &lt; x</i>。新增的四位禁型前三项可由旧 <i>P</i> 的第 <i>x</i> 行读出。故递推恰好保存定义中的三组信息。把权重加到对应后继，归纳可知各层总权重就是所求计数。</p>
+<p><b>独立核对。</b> 第二种程序逐个生成避免 <code>010</code> 的字，只在前缀新最大值之后枚举小于它的三项。因两个待查模式的首位都是唯一最大值，非纪录首项可由更早且不小于它的前缀最大值替代。两套方法一致。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>05　/　10</span></footer></section>
+<section><header><strong>组合数学　 /　附表</strong><span>WILF 等价　 ·　 010</span></header><h2>长度 12 的分类表</h2>
+<p>按计数升序，先左栏后右栏，共 52 类。各计数两两不同。另 15 个自身含 <code>010</code> 的模式均给出 6,890,723，超过表内所有数。结合第 2 至 4 页的双射，分类完备。</p>
+<div class="row"><table><tr><th>模式</th><th>长度 12 的计数</th></tr><tr><td><code>0012</code></td><td>4,084</td></tr><tr><td><code>0123</code></td><td>120,764</td></tr><tr><td><code>0021</code></td><td>208,012</td></tr><tr><td><code>0011</code></td><td>297,829</td></tr><tr><td><code>0112</code></td><td>423,377</td></tr><tr><td><code>0213</code></td><td>764,374</td></tr><tr><td><code>0001</code></td><td>812,666</td></tr><tr><td><code>0132</code></td><td>974,427</td></tr><tr><td><code>0122</code></td><td>1,208,525</td></tr><tr><td><code>1023</code></td><td>2,347,272</td></tr><tr><td><code>0231</code></td><td>2,536,077</td></tr><tr><td><code>0221</code></td><td>2,819,947</td></tr><tr><td><code>0111</code></td><td>3,176,982</td></tr><tr><td><code>1032</code></td><td>3,628,123</td></tr><tr><td><code>1102</code></td><td>3,629,922</td></tr><tr><td><code>0000</code></td><td>3,806,339</td></tr><tr><td><code>1203</code></td><td>3,836,752</td></tr><tr><td><code>1022</code></td><td>4,064,995</td></tr><tr><td><code>0211 / 0212</code></td><td>4,213,597</td></tr><tr><td><code>0312 / 0321</code></td><td>4,519,321</td></tr><tr><td><code>1120</code></td><td>4,651,216</td></tr><tr><td><code>1002</code></td><td>4,697,007</td></tr><tr><td><code>1012</code></td><td>4,766,681</td></tr><tr><td><code>1230</code></td><td>5,024,621</td></tr><tr><td><code>1220</code></td><td>5,374,913</td></tr><tr><td><code>2013</code></td><td>5,399,090</td></tr></table><table><tr><th>模式</th><th>长度 12 的计数</th></tr><tr><td><code>2103</code></td><td>5,399,189</td></tr><tr><td><code>1110</code></td><td>5,713,839</td></tr><tr><td><code>1202</code></td><td>5,879,396</td></tr><tr><td><code>2130</code></td><td>5,946,200</td></tr><tr><td><code>2031</code></td><td>5,946,475</td></tr><tr><td><code>1320</code></td><td>5,948,864</td></tr><tr><td><code>1302</code></td><td>5,948,939</td></tr><tr><td><code>1200</code></td><td>5,971,263</td></tr><tr><td><code>1100</code></td><td>5,978,257</td></tr><tr><td><code>1001</code></td><td>6,278,750</td></tr><tr><td><code>1011 / 1101</code></td><td>6,303,056</td></tr><tr><td><code>1000</code></td><td>6,323,876</td></tr><tr><td><code>2201 / 2210</code></td><td>6,333,090</td></tr><tr><td><code>2301 / 2310</code></td><td>6,357,166</td></tr><tr><td><code>2110</code></td><td>6,460,361</td></tr><tr><td><code>2001</code></td><td>6,468,579</td></tr><tr><td><code>2021 / 2120</code></td><td>6,489,096</td></tr><tr><td><code>2011</code></td><td>6,521,248</td></tr><tr><td><code>2100</code></td><td>6,538,642</td></tr><tr><td><code>2012 / 2102</code></td><td>6,624,431</td></tr><tr><td><code>2101</code></td><td>6,659,307</td></tr><tr><td><code>3102</code></td><td>6,750,108</td></tr><tr><td><code>3201 / 3210</code></td><td>6,751,299</td></tr><tr><td><code>3012</code></td><td>6,751,302</td></tr><tr><td><code>3021</code></td><td>6,756,082</td></tr><tr><td><code>3120</code></td><td>6,757,282</td></tr></table></div>
+<p class="note"><strong>15 元类</strong>　<code>0010　0100　0101　0102　0110　0120　0121　0201　0210　1010　1020　1021　1201　1210　2010</code>。这些模式都含 <code>010</code>，在限定的逆序列中永远不会出现。</p>
+<p class="note">对不同数值的个数 1、2、3、4，按满射计数依次有 1、14、36、24 个标准模式，共 75 个。上表和 15 元类把它们无重复地列完。<code>3012</code> 与 <code>3201</code> 排除所有更小的统一判别长度。</p><footer><span>逆序列的模式避免　 /　 研究稿</span><span>06　/　10</span></footer></section><section><header><strong>组合数学　 /　差值的组合解释</strong><span>WILF 等价　 ·　 010</span></header><h2>为什么恰好相差 3</h2>
+<p>把不小于此前各项的字母称为纪录，允许并列。保留所有纪录，在每个纪录之后、下一个纪录之前，收集低于该纪录的字母，形成低值段。忽略空段。低值不能是此前的纪录，也不能跨段重复，因为夹在两个相同低值之间的较大纪录会产生 <code>010</code>。</p>
+<h3>7　只需检查 184 种结构</h3>
+<p>设有 <i>r</i> 个非空段。把每段的相邻同值压成一项，记录各段剩余项数 <i>s<sub>i</sub></i>。把所有低值统一排为秩 1 到 <i>d</i>。令 <i>c<sub>i</sub></i> 为低于第 <i>i</i> 段前纪录的不同低值数，故 <i>c<sub>r</sub> = d</i>。若 <i>d &lt; 3</i>，两个模式都不可能出现。两个模式都需要三个互不相同的低值，故压缩或展开相邻同值不改变是否出现。</p>
+<p>第 <i>i</i> 段前的纪录至少是 <i>c<sub>i</sub> + t<sub>i</sub></i>，其中 <i>t<sub>i</sub></i> 是前 <i>i</i> 个容量中不同数的个数。确实，在它之下已有 0、<i>c<sub>i</sub></i> 个低值及至少 <i>t<sub>i</sub> − 1</i> 个正纪录。由位置上界及其后必需的位置可得</p>
+<div class="eq">n ≥ c<sub>i</sub> + t<sub>i</sub> + 1 + (s<sub>i</sub> + ⋯ + s<sub>r</sub>) + r − i .</div>
+<p>固定纪录、低值集和各次压缩的长度。只须在各段填入不超过相应容量的秩，用足全部 <i>d</i> 个秩，段内避免 <code>010</code> 且相邻不同，各段用值不交。三项低值 <i>x,y,z</i> 的首项来自第 <i>i</i> 段时，<code>3012</code> 对应 <i>x &lt; y &lt; z ≤ c<sub>i</sub></i>，<code>3201</code> 对应 <i>y &lt; z &lt; x</i>。两者都可取该段前的纪录为首项。反过来，任何合法填法都能放回原序列。低值小于前面的纪录，满足位置上界。相同纪录之间没有更大的字母，相同低值则只能在同一段。</p><h3>从压缩填法还原</h3>
+<p>令 <i>m = ∑ s<sub>i</sub></i>，只需取 <i>3 ≤ d ≤ m</i>、<i>1 ≤ r ≤ d</i> 和 <i>m + r + 2 ≤ 12</i>。逐段使用尚未在前段出现的秩。遇到较大秩后，更小的已用秩不再允许出现。枚举满足上述界的正整数列 <i>s</i> 和不减容量列 <i>c</i>，保留有填法的情形。<i>n ≤ 12</i> 共 184 种、2,292 个压缩填法。182 种中仅含其一的两类等多。余下两种均有 <i>c = (4,4)</i>。</p>
+<table class="num"><tr><th>段长 <i style="color:white">s</i></th><th>均不含</th><th>仅含 3012</th><th>仅含 3201</th><th>均含</th><th>还原数</th></tr>
+<tr><td>(1, 4)</td><td>3</td><td>10</td><td>9</td><td>10</td><td>3</td></tr>
+<tr><td>(4, 1)</td><td>3</td><td>9</td><td>10</td><td>10</td><td>6</td></tr></table>
+<p>两种都要求首段前的纪录至少为 5，因而最早在第 6 位。后面至少还有 5 个低值位置和 1 个纪录，故必有 <i>n = 12</i>。此时低值为 1 至 4，前五项全零，且每项长度只能为 1。第二个纪录 <i>h</i> 从 5 取到 <i>6 + s<sub>1</sub></i>，故避免数之差为 <b>6 − 3 = 3</b>。</p>
+<p class="note">均不含或均含的序列保持不动。对两类单边序列按字典序配对前，分别留出 <code>1 | 2434</code> 与 <code>2414 | 3</code>。再把两边 <i>h = 5,6,7</i> 的保留项配对，正好剩下 <code>00000 5 2414 h 3</code>，其中 <i>h = 8,9,10</i>。配对与逐例验证见 <code>reduced.py</code>。</p>
+<footer><span>逆序列的模式避免　 /　 研究稿</span><span>07　/　10</span></footer></section><section><header><strong>组合数学　 /　强 Wilf 等价</strong><span>WILF 等价　 ·　 010</span></header><h2>从避免计数到出现次数分布</h2>
+<p>在所有避免 <code>010</code> 的长度 <i>n</i> 逆序列中，令 <i>N<sub>n,k</sub>(τ)</i> 表示恰好出现 <i>k</i> 次 <i>τ</i> 的序列数。每组严格递增的位置计一次，允许重叠。记出现多项式为</p>
+<div class="eq">F<sub>n,τ</sub>(q) = ∑<sub>k ≥ 0</sub> N<sub>n,k</sub>(τ) q<sup>k</sup> ,　 F<sub>n,τ</sub>(0) = A<sub>n</sub>(τ) .</div>
+<p>若所有长度的多项式都相同，就称两模式强 Wilf 等价。它蕴含普通等价。第 2 页的极大块反转逐一对应位置选择，因此两对反转模式强等价。15 元类的出现次数恒为零。</p>
+<div class="box"><b>强分类定理</b>　75 个模式恰分成 <b>59 类</b>。除 15 元类外，两个双元素类为 <code>1011 / 1101</code> 和 <code>2012 / 2102</code>，余下 56 个均为单元素类。比较长度 10 时的一次和两次出现数就能判定，甚至只比较 <i>2N<sub>10,1</sub> + N<sub>10,2</sub></i> 即可。</div>
+<h3>8　六个普通双元素类如何分开</h3>
+<p>下表各列给出长度 10 时的 <i>(N<sub>10,1</sub>, N<sub>10,2</sub>)</i>。每行两者的普通避免计数对所有长度都相同。因为表中分布有别，这六对都要拆开。其余不同普通类自动属于不同强类。</p>
+<table class="num"><tr><th>模式对</th><th>左边的两个计数</th><th>右边的两个计数</th></tr>
+<tr><td><code>0211 / 0212</code></td><td>(0, 1915)</td><td>(0, 2152)</td></tr>
+<tr><td><code>0312 / 0321</code></td><td>(0, 767)</td><td>(0, 762)</td></tr>
+<tr><td><code>2021 / 2120</code></td><td>(2200, 1140)</td><td>(2201, 1139)</td></tr>
+<tr><td><code>2201 / 2210</code></td><td>(3285, 801)</td><td>(3286, 800)</td></tr>
+<tr><td><code>2301 / 2310</code></td><td>(2116, 1364)</td><td>(2116, 1365)</td></tr>
+<tr><td><code>3201 / 3210</code></td><td>(492, 159)</td><td>(493, 159)</td></tr></table>
+<h3>9　为什么长度和系数个数都不能再减</h3>
+<p><code>3012</code> 与 <code>3201</code> 在长度 0 至 7 都不出现。长度 8 的共同多项式为 <i>4921 + q</i>，长度 9 为 <i>26958 + 29q + 5q²</i>。长度 10，按次数由小到大，两行系数分别为 <code>(159288,492,160,8,10)</code> 和 <code>(159288,492,159,10,9)</code>。从而</p>
+<div class="eq">F<sub>10,3012</sub>(q) − F<sub>10,3201</sub>(q) = q²(1 − q)² .</div>
+<p>故检查完整分布也至少要到长度 10。此时任何单个系数都不够。次数 0、1 可用上面这对作证，次数 2 用 <code>3201 / 3210</code>。次数至少为 3 时用 <code>3021 / 3120</code>，两者在次数 3、4 均为 9，其后都为零，一次出现数分别为 471 和 469。</p>
+<footer><span>逆序列的模式避免　 /　 研究稿</span><span>08　/　10</span></footer></section><section><header><strong>组合数学　 /　矩判别</strong><span>WILF 等价　 ·　 010</span></header><h2>一次比较即可判定强等价</h2>
+<p>记 <i>X<sub>τ</sub>(e)</i> 为序列 <i>e</i> 中 <i>τ</i> 的出现次数。对正整数 <i>r</i>，在全部 159,958 个避免 <code>010</code> 的长度 10 逆序列上，令</p>
+<div class="eq">M<sub>r</sub>(τ) = ∑<sub>e</sub> X<sub>τ</sub>(e)<sup>r</sup> = ∑<sub>k=1</sub><sup>210</sup> k<sup>r</sup> N<sub>10,k</sub>(τ) .</div>
+<div class="box"><b>矩判别定理</b>　任取一个固定的整数 <i>r ≥ 2</i>。两个模式强等价，当且仅当它们的 <i>M<sub>r</sub></i> 相同。特别地，只需平方和。一次矩不够，<code>3012</code> 与 <code>3201</code> 的一次矩均为 876，二次矩分别为 1364、1362。</div>
+<h3>10　从有限张表推到无穷多个阶数</h3>
+<p>每个强类选一个代表，记其长度 10 的系数列为 <i>a = (a<sub>0</sub>,…,a<sub>210</sub>)</i>，缺项补零。210 是十个位置任选四个的总数。把 59 行从最高次系数往下读，按字典序从小到大排列。给定相邻两行 <i>a,b</i>，令</p>
+<div class="eq">D<sub>r</sub>(j) = ∑<sub>k=j</sub><sup>210</sup> k<sup>r</sup> (b<sub>k</sub> − a<sub>k</sub>) ,　 1 ≤ j ≤ 210 .</div>
+<p>对 <i>2 ≤ r ≤ 78</i>，分别核验 59 个矩两两不同。对 <i>r = 79</i>，逐一核验 58 对相邻行满足所有 <i>D<sub>79</sub>(j) ≥ 0</i>，并且 <i>D<sub>79</sub>(1) &gt; 0</i>。这几项有限检查都只用整数。交换有限求和顺序得到</p>
+<div class="eq">D<sub>r+1</sub>(j) = j D<sub>r</sub>(j) + ∑<sub>t=j+1</sub><sup>210</sup> D<sub>r</sub>(t) .</div>
+<p>每个 <i>k</i> 的系数正好是 <i>j + (k − j) = k</i>。因此尾和的非负性和首项的严格正性同时传到下一阶。归纳可知，从 79 阶开始，相邻两行的矩都严格递增。反之，强等价立即推出每一阶矩都相同。79 只是证明中使用的充分界。</p>
+<h3>11　一对出现的计数</h3>
+<p>也可以只比较同一序列中两个不同出现组成的有序对总数 <i>M<sub>2</sub> − M<sub>1</sub></i>。允许两个出现共享部分位置。59 行的这项统计量也两两不同。由 <i>k(k − 1)</i> 的计数意义，除以 2 就得到无序对总数。</p>
+<table class="num"><tr><th>模式</th><th>一次矩</th><th>二次矩</th><th>有序对数</th><th>无序对数</th></tr>
+<tr><td class="label"><code>3012</code></td><td>876</td><td>1364</td><td>488</td><td>244</td></tr>
+<tr><td class="label"><code>3201</code></td><td>876</td><td>1362</td><td>486</td><td>243</td></tr>
+<tr><td class="label"><code>3210</code></td><td>876</td><td>1370</td><td>494</td><td>247</td></tr></table>
+<p class="note">完整系数附在 <code>hist10.tsv</code>。<code>occurrences.py</code> 逐个选取四个位置复核该表，然后检查矩、成对出现数和加权尾和。一次矩、二次矩都取总和，除以共同的序列数不改变相等关系。</p>
+<footer><span>逆序列的模式避免　 /　 研究稿</span><span>09　/　10</span></footer></section><section><header><strong>组合数学　 /　复核与文献</strong><span>WILF 等价　 ·　 010</span></header><h2>证明与复算的对应关系</h2>
+<p>所有模式都按相对次序理解，允许重复字母。Lean 先用严格大小与相等关系刻画一个四元组，再证明每个自然数四元组都可标准化。读者可以直接查看分类定理，也可以对任意两组标签运行已证明正确的判定程序。</p>
+<table><tr><th>数学内容</th><th>Lean 4 主文件与定理</th></tr>
+<tr><td>普通分类与最小长度</td><td><code>Classification</code>　<code>classification</code>、<code>exactly53</code></td></tr>
+<tr><td>完整计数表与交叉计数</td><td><code>Data.all_thirteen</code>、<code>Cells.cells12</code></td></tr>
+<tr><td>出现次数与强分类</td><td><code>StrongClass</code>　<code>strong_classification</code>、<code>exactly59</code></td></tr>
+<tr><td>次数与阶数的最小性</td><td><code>OneBin.one_bin_fails</code>、<code>PowerClass.least_power</code></td></tr>
+<tr><td>矩及有序对判别</td><td><code>PowerClass</code>　<code>power_criterion</code>、<code>pairs_criterion</code></td></tr>
+<tr><td>可执行判定</td><td><code>Lookup.equivalentB</code>、<code>StrongLookup.strongB</code></td></tr></table>
+<h3>12　有限部分如何核验</h3>
+<p>普通计数记录哪些后缀能与已选位置组成禁型。分布计数改记每个后缀能补成模式的选法数。读到新字母时，对每个后缀，都把跳过该字母和选用它的两部分相加。前缀至多有 9 位，位置子集不超过 512 个，故每个计数用 10 个二进制位存放不会进位。</p>
+<p>对完整分布，把出现多项式在 10<sup>7</sup> 处的值作为一个整数计算。每个系数都不超过 10!，小于此基数，故可无损还原。有限数值由 Lean 内核计算。Python 从排列、逐项生成和按位置枚举独立复核。第 7 页的分段配对是另一个组合解释，另附 Python 穷举检查。</p>
+<h3>13　原表与文献</h3>
+<p>文献 [1] 表 1 的 596 项全部复算一致。35 行到长度 10，18 行到 11，4 行到 12。两条待区分的行在第 1687 页止于 11。配套的 <code>table1.tsv</code> 将 60 个非冗余模式统一延长到 12，共 720 项，保留原页码及原表截止位置。</p>
+<p class="ref">[1] G. Yıldırım. <a href="https://doi.org/10.15672/hujms.1785478">Enumeration of inversion sequences avoiding 010 and some patterns of length four.</a> Hacet. J. Math. Stat. <b>55</b> (4), 1677-1687 (2026). DOI 10.15672/hujms.1785478.</p>
+<p class="ref">[2] B. Testart. Completing the enumeration of inversion sequences avoiding one or two patterns of length 3. Electron. J. Combin. <b>32</b> (4) (2025).</p>
+<p class="note">表格中采用“文件名.定理名”便于定位。完整命名空间和逐步复验命令见随附说明。</p>
+<footer><span>逆序列的模式避免　 /　 研究稿</span><span>10　/　10</span></footer></section></body></html>

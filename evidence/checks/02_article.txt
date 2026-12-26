@@ -1,0 +1,6 @@
+[02_article]
+Source SHA-256 fd11ec3730ab97499d4346cce647b761c35c74d712e4d2048977e2d6ea7d030f
+57 rows, 596 published counts, complete agreement.
+35 rows through n=10, 18 through n=11, 4 through n=12.
+Additional patterns: 1022, 1032, 1203. Extended table: 60 x 12 = 720 counts.
+[safe_lean] status=OK exit=0 elapsed=0.21s PeakJobMemoryUsed=50.91MB PeakProcessMemoryUsed=50.91MB limit=4096MB

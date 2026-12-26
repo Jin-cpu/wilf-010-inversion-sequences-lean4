@@ -1,0 +1,23 @@
+[05_pairing]
+n <=  8:   5 feasible reduced profiles,   15 reduced fillings, 0 unbalanced
+n <=  9:  15 feasible reduced profiles,   51 reduced fillings, 0 unbalanced
+n <= 10:  36 feasible reduced profiles,  179 reduced fillings, 0 unbalanced
+n <= 11:  82 feasible reduced profiles,  633 reduced fillings, 0 unbalanced
+n <= 12: 184 feasible reduced profiles, 2292 reduced fillings, 2 unbalanced
+Cells (neither, only 3012, only 3201, both)
+  s=(1, 4) c=(4, 4) -> (3, 10, 9, 10), lifts 3
+  s=(4, 1) c=(4, 4) -> (3, 9, 10, 10), lifts 6
+Avoidance difference: 6*(10-9) + 3*(9-10) = 3.
+n=1, clean=1, one-sided=0, unpaired=0
+n=2, clean=2, one-sided=0, unpaired=0
+n=3, clean=5, one-sided=0, unpaired=0
+n=4, clean=15, one-sided=0, unpaired=0
+n=5, clean=53, one-sided=0, unpaired=0
+n=6, clean=215, one-sided=0, unpaired=0
+n=7, clean=979, one-sided=0, unpaired=0
+n=8, clean=4922, one-sided=2, unpaired=0
+n=9, clean=26992, one-sided=66, unpaired=0
+n=10, clean=159958, one-sided=1274, unpaired=0
+n=11, clean=1016784, one-sided=19196, unpaired=0
+n=12, clean=6890723, one-sided=252663, unpaired=3
+[safe_lean] status=OK exit=0 elapsed=14.22s PeakJobMemoryUsed=12.68MB PeakProcessMemoryUsed=12.68MB limit=4096MB

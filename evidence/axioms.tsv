@@ -1,0 +1,224 @@
+declaration	axioms
+Wilf.Census.fast_correct	Classical.choice, Quot.sound, propext
+Wilf.Joint.all_cells	Classical.choice, Quot.sound, propext
+Wilf.Joint.cells12	Classical.choice, Quot.sound, propext
+Wilf.Moments.nodup_forever	Quot.sound, propext
+Wilf.Occ.big3021	Classical.choice, Quot.sound, propext
+Wilf.Occ.big3120	Classical.choice, Quot.sound, propext
+Wilf.Occ.correct_of_fast	Classical.choice, Quot.sound, propext
+Wilf.Occ.duo_correct	Classical.choice, Quot.sound, propext
+Wilf.Occ.early	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0000	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0001	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0010	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0011	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0012	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0021	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0111	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0112	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0122	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0123	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0132	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0211	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0212	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0213	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0221	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0231	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0312	Classical.choice, Quot.sound, propext
+Wilf.Occ.h0321	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1000	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1001	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1002	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1011	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1012	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1022	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1023	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1032	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1100	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1102	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1110	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1120	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1200	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1202	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1203	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1220	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1230	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1302	Classical.choice, Quot.sound, propext
+Wilf.Occ.h1320	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2001	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2011	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2012	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2013	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2021	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2031	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2100	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2101	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2103	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2110	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2120	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2130	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2201	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2210	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2301	Classical.choice, Quot.sound, propext
+Wilf.Occ.h2310	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3012	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3021	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3102	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3120	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3201	Classical.choice, Quot.sound, propext
+Wilf.Occ.h3210	Classical.choice, Quot.sound, propext
+Wilf.Polys.coeff_difference	Classical.choice, Quot.sound, propext
+Wilf.Polys.locatePoly	Classical.choice, Quot.sound, propext
+Wilf.Polys.separates	Quot.sound, propext
+Wilf.Quad.a0000	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0001	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0010	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0011	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0012	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0021	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0111	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0112	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0122	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0123	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0132	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0211	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0213	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0221	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0231	Classical.choice, Quot.sound, propext
+Wilf.Quad.a0312	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1000	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1001	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1002	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1011	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1012	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1022	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1023	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1032	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1100	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1102	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1110	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1120	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1200	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1202	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1203	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1220	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1230	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1302	Classical.choice, Quot.sound, propext
+Wilf.Quad.a1320	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2001	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2011	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2012	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2013	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2021	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2031	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2100	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2101	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2103	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2110	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2130	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2201	Classical.choice, Quot.sound, propext
+Wilf.Quad.a2301	Classical.choice, Quot.sound, propext
+Wilf.Quad.a3021	Classical.choice, Quot.sound, propext
+Wilf.Quad.a3102	Classical.choice, Quot.sound, propext
+Wilf.Quad.a3120	Classical.choice, Quot.sound, propext
+Wilf.Quad.all_rows	Classical.choice, Quot.sound, propext
+Wilf.Quad.all_thirteen	Classical.choice, Quot.sound, propext
+Wilf.Quad.classification	Classical.choice, Quot.sound, propext
+Wilf.Quad.classifyStrong_spec	Classical.choice, Quot.sound, propext
+Wilf.Quad.classify_spec	Classical.choice, Quot.sound, propext
+Wilf.Quad.criterion	Classical.choice, Quot.sound, propext
+Wilf.Quad.diff12	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq0211	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq0312	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq1101	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq2012	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq2021	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq2201	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq2301	Classical.choice, Quot.sound, propext
+Wilf.Quad.eq3201	Classical.choice, Quot.sound, propext
+Wilf.Quad.equivalentB_iff	Classical.choice, Quot.sound, propext
+Wilf.Quad.exactly53	Classical.choice, Quot.sound, propext
+Wilf.Quad.exactly59	Classical.choice, Quot.sound, propext
+Wilf.Quad.first_difference	Classical.choice, Quot.sound, propext
+Wilf.Quad.least_power	Classical.choice, Quot.sound, propext
+Wilf.Quad.least_strong	Classical.choice, Quot.sound, propext
+Wilf.Quad.least_test	Classical.choice, Quot.sound, propext
+Wilf.Quad.not_wilf3012	Classical.choice, Quot.sound, propext
+Wilf.Quad.one_bin_fails	Classical.choice, Quot.sound, propext
+Wilf.Quad.orderedPairs_words	Classical.choice, Quot.sound, propext
+Wilf.Quad.pairs_criterion	Classical.choice, Quot.sound, propext
+Wilf.Quad.power_criterion	Classical.choice, Quot.sound, propext
+Wilf.Quad.pre0000	propext
+Wilf.Quad.pre0001	propext
+Wilf.Quad.pre0010	propext
+Wilf.Quad.pre0011	propext
+Wilf.Quad.pre0012	propext
+Wilf.Quad.pre0021	propext
+Wilf.Quad.pre0111	propext
+Wilf.Quad.pre0112	propext
+Wilf.Quad.pre0122	propext
+Wilf.Quad.pre0123	propext
+Wilf.Quad.pre0132	propext
+Wilf.Quad.pre0211	propext
+Wilf.Quad.pre0213	propext
+Wilf.Quad.pre0221	propext
+Wilf.Quad.pre0231	propext
+Wilf.Quad.pre0312	propext
+Wilf.Quad.pre1000	propext
+Wilf.Quad.pre1001	propext
+Wilf.Quad.pre1002	propext
+Wilf.Quad.pre1011	propext
+Wilf.Quad.pre1012	propext
+Wilf.Quad.pre1022	propext
+Wilf.Quad.pre1023	propext
+Wilf.Quad.pre1032	propext
+Wilf.Quad.pre1100	propext
+Wilf.Quad.pre1102	propext
+Wilf.Quad.pre1110	propext
+Wilf.Quad.pre1120	propext
+Wilf.Quad.pre1200	propext
+Wilf.Quad.pre1202	propext
+Wilf.Quad.pre1203	propext
+Wilf.Quad.pre1220	propext
+Wilf.Quad.pre1230	propext
+Wilf.Quad.pre1302	propext
+Wilf.Quad.pre1320	propext
+Wilf.Quad.pre2001	propext
+Wilf.Quad.pre2011	propext
+Wilf.Quad.pre2012	propext
+Wilf.Quad.pre2013	propext
+Wilf.Quad.pre2021	propext
+Wilf.Quad.pre2031	propext
+Wilf.Quad.pre2100	propext
+Wilf.Quad.pre2101	propext
+Wilf.Quad.pre2103	propext
+Wilf.Quad.pre2110	propext
+Wilf.Quad.pre2130	propext
+Wilf.Quad.pre2201	propext
+Wilf.Quad.pre2301	propext
+Wilf.Quad.pre3012	propext
+Wilf.Quad.pre3021	propext
+Wilf.Quad.pre3102	propext
+Wilf.Quad.pre3120	propext
+Wilf.Quad.pre3201	propext
+Wilf.Quad.prefix_iff	Classical.choice, Quot.sound, propext
+Wilf.Quad.redundant_class	Classical.choice, Quot.sound, propext
+Wilf.Quad.sChecked	Classical.choice, Quot.sound, propext
+Wilf.Quad.second_difference	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong1101	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong2012	Classical.choice, Quot.sound, propext
+Wilf.Quad.strongB_iff	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong_classification	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong_criterion	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong_prefix_iff	Classical.choice, Quot.sound, propext
+Wilf.Quad.strong_two	Classical.choice, Quot.sound, propext
+Wilf.Quad.words_criterion	Classical.choice, Quot.sound, propext
+Wilf.Tail.swap_tails	Classical.choice, Quot.sound, propext
+Wilf.wilf0211	Classical.choice, Quot.sound, propext
+Wilf.wilf0312	Classical.choice, Quot.sound, propext
+Wilf.wilf1101	Classical.choice, Quot.sound, propext
+Wilf.wilf2012	Classical.choice, Quot.sound, propext
+Wilf.wilf2021	Classical.choice, Quot.sound, propext
+Wilf.wilf2201	Classical.choice, Quot.sound, propext
+Wilf.wilf2301	Classical.choice, Quot.sound, propext
+Wilf.wilf3201	Classical.choice, Quot.sound, propext

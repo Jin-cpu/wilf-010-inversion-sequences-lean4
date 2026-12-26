@@ -1,0 +1,2 @@
+Pairs { comparisons: 5625, strong: 289, wilf: 301 }
+Mobile, selectors, class table, normalization, invalid and large inputs []
