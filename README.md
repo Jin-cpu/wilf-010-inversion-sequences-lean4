@@ -1,12 +1,18 @@
 # Wilf equivalence of length-four patterns on 010-avoiding inversion sequences
 
-[Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Classification table](classes.tsv) · [Lean entry point](lean/Wilf.lean) · [Chinese guide](README_zh.md)
+[Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25649644) · [GitHub](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4) · [Classification table](classes.tsv) · [Lean entry point](lean/Wilf.lean) · [Chinese guide](README_zh.md)
 
 Each four-letter word is reduced by rank, starting at zero and preserving ties. Occurrences are counted by increasing choices of positions. We always restrict the ambient set to inversion sequences avoiding 010.
 
 The 75 standard patterns give 53 ordinary and 59 strong Wilf classes. A single avoidance count at length 12 decides the former. At length 10, the full occurrence distribution, the two counts for one and two occurrences, or the sum of any fixed integer power of order at least two each decides the latter. The same exponent must be used for both patterns. The two lengths are sharp even for tests allowed all shorter lengths.
 
 The paper gives the all-length constructions in Sections 3–5. The finite distinctions use exact integers. The matching in Sections 7–8 is an alternative computational explanation of the difference of three. Lean proves that difference and its minimality using a different recurrence. The [computational supplement](supplement.md) records two separate consequences of the longer distribution tables, outside the Lean verification.
+
+## Scope of this supplement
+
+Jing Wang. *Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4*. Zenodo, v1.0.0 (2026). [Version DOI](https://doi.org/10.5281/zenodo.25649644) · [Tagged release](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4/releases/tag/v1.0.0) · [Concept DOI](https://doi.org/10.5281/zenodo.25649643).
+
+The version DOI identifies the archived Lean proofs, primary data, enumeration code and records. This local supplement for the revised paper adds [the four-way refinement](refinement/by-010-100.tsv) in Section 6.2 and a check of the original build reports. The refinement is an independent calculation outside the Lean proof. The GitHub and Zenodo archives for v1.0.0 contain the earlier manuscript.
 
 ## Lean 4.36.0
 
@@ -53,7 +59,9 @@ The table entries are proved by kernel computations or transported by the all-le
 Run from the package root with assertions enabled. The following commands require only the Python standard library.
 
 ```text
+python -B audit_proofs.py
 python -B audit_data.py
+python -B refinement/check_cells.py
 python -B verify.py
 python -B occurrences.py
 python -B reduced.py --test 12
@@ -61,6 +69,8 @@ python -B positional.py 12
 python -B weights.py
 ```
 
+- `audit_proofs.py` compares the local source fingerprint with the recorded clean build and checks 217 build and replay logs, including 223 distinct axiom reports. Run the Lean commands above for a fresh replay.
+- `refinement/check_cells.py` verifies all 39 rows of the refinement through length 12. Add `--rust` to reproduce the direct traversal of all 12! inversion sequences with the Rust compiler. [Methods](refinement/README.md).
 - `audit_data.py` compares the source tables, TSV files and embedded lookup data. It checks transcription. It does not compile any theorem.
 - `verify.py` rebuilds the avoidance census, compares it with direct enumeration for the sixth pair, tests all patterns via permutations through length 8 and checks the bijections through length 9. Its companion modules are `classify.py`, `direct.py` and `bijections.py`.
 - `occurrences.py` visits every choice of four positions through length 10 and checks the coefficient and power-sum tests. `reduced.py` checks the reduced cases and, with the option shown, all words in the two one-sided cells through length 12.
@@ -71,4 +81,6 @@ python -B weights.py
 
 Read pattern columns as text to preserve initial zeros. In `classes.tsv` the two class fields list every member, and `score10` denotes twice the count for one occurrence plus the count for two. `table1.tsv` records each published row's page and last available length. A zero in `published_through` identifies an additional row. `hist10.tsv` and `histograms.json` store coefficients in increasing degree order with trailing zeros suppressed. The JSON keys are first the length, then the four-digit pattern. `explore.html` is a standalone Chinese-language lookup page.
 
-The English and Chinese PDFs were typeset from the corresponding HTML sources. The English LaTeX file was generated from the same mathematical text, with independent pagination. The manuscript has no author information and has not been peer reviewed or submitted. See `evidence/` for the run records, `SHA256SUMS.txt` for the file checksums and `literature.md` for the source audit.
+For the recorded independent enumeration, run `python -B weights.py --independent evidence/independent.tsv`. All files covered by the checksums are listed in `SHA256SUMS.txt`. The receipt files in `evidence/checks` record earlier runs on the same mathematical sources and the added checks of the refinement and proof records. The [MIT license](LICENSE) from the archived software accompanies this supplement.
+
+The Chinese [HTML companion](wilf010.html) supplies the printed table checked by `verify.py`.

@@ -11,12 +11,26 @@ Gökhan Yıldırım，[*Enumeration of inversion sequences avoiding 010 and some
 - 第 1678 页的引言另有 “reducing the number of cases to 42” 一句。这里把“全部准确”严格限定于表 1 已刊的 596 个计数。本文对全部 75 个标准模式直接验证，自身含 010 的为 15 个，非冗余的为 60 个。手稿直接给出完备性证明与补充表，不评论原文的这一行文字。
 - 第 1685 页的结论使用 “may be Wilf-equivalent”，列出六对候选关系。正文称其为候选关系或开放问题。
 - 第 1687 页中，3012 和 3201 两行均止于长度 11，末项均为 1,006,469。将枚举延伸至长度 12 得到 6,751,302 和 6,751,299。
-- 补充的三个非冗余模式为 1022、1032、1203。配套表 `table1.tsv` 保留来源页码和原表末列位置，并为 60 个非冗余模式提供从长度 1 至 12 共 720 项数据。列 `published_through` 为 0 代表该模式为本次补充。将首列按文本读入可以保留前导零。
-- 核对原 PDF 时可运行 `python -B check_table1.py --pdf path/to/Yildirim-2026.pdf`，需安装 PyMuPDF。脚本会重新提取原表并逐项比较。原文文件的 SHA-256 为 `fd11ec3730ab97499d4346cce647b761c35c74d712e4d2048977e2d6ea7d030f`。
+- 补充的三个非冗余模式为 1022、1032、1203。配套表 [table1.tsv](code-data/table1.tsv) 保留来源页码和原表末列位置，并为 60 个非冗余模式提供从长度 1 至 12 共 720 项数据。列 `published_through` 为 0 代表该模式为本次补充。将首列按文本读入可以保留前导零。
+- 核对原 PDF 时可运行 `python -B code-data/check_table1.py --pdf path/to/Yildirim-2026.pdf`，需安装 PyMuPDF。脚本会重新提取原表并逐项比较。原文文件的 SHA-256 为 `fd11ec3730ab97499d4346cce647b761c35c74d712e4d2048977e2d6ea7d030f`。
 
-## 既有工作与范围
+## 英文稿所引原始文献
 
-Yıldırım 的定理 1.6 已处理 0211 与 0212，引理 1.9 已处理 0312 与 0321。引理 1.9 用到 Testart 关于 010 与另一个长度三模式的工作。正文注明此前成果，并给出自足构造。还需区分只禁止一个长度四模式的研究与本文固定禁止 010 的问题。相关文献包括 Hong 与 Li 的 *Length-Four Pattern Avoidance in Inversion Sequences* 以及 [Gezer 与 Yıldırım 的相关工作](https://doi.org/10.15672/hujms.1602878)。
+1. [Auli 与 Elizalde，2019](https://doi.org/10.23638/DMTCS-21-2-6)，*Discrete Math. Theor. Comput. Sci.* **21** (2), #6。逆序列语境下“strong Wilf equivalence”术语来源。
+2. [Callan、Jelínek 与 Mansour，2023](https://doi.org/10.37236/11603)，*Electron. J. Combin.* **30** (3), #P3.19。[刊本](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v30i3p19/pdf)第 15 页推论 16 和第 16 页例 18 给出单禁型 $3012\sim3210\sim3201$ 及 $2201\sim2210$。它们以全部逆序列为母集。第 16 页观察 19 给出保守模式及集合的例子，包含 $100$ 和 $\{010,100\}$。第 17 页推论 20 说明可以附加保守限制。
+3. [Corteel、Martinez、Savage 与 Weselcouch，2016](https://doi.org/10.46298/dmtcs.1323)，*Discrete Math. Theor. Comput. Sci.* **18** (2)。[刊本首页](https://dmtcs.episciences.org/1323/pdf)标明文章号 #2。1323 是平台上的记录编号。
+4. [Hong 与 Li，2022](https://doi.org/10.37236/10948)，*Electron. J. Combin.* **29** (4), #P4.37。[刊本](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i4p37/pdf)第 11 页猜想 20 提出单禁型 $3012$ 与 $3201$ 的问题。修订稿使用正式发表版本的编号。
+5. [Mansour 与 Shattuck](https://doi.org/10.1515/puma-2015-0016)，*Pure Math. Appl.* **25** (2), 157–176。[刊本首页](https://reference-global.com/pdf/10.1515/puma-2015-0016)列 2015，Crossref 记录印刷年份 2015、在线年份 2016。稿件采用卷期年份 2015。
+6. [Testart，2025](https://doi.org/10.37236/13750)，*Electron. J. Combin.* **32** (4), #P4.46。[刊本](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p46/pdf)第 47 页第 4.13 节讨论 $\{010,201\}$ 与 $\{010,210\}$，并将已有双射归给 Yan 与 Lin。
+7. [Wang，2026，软件与数据 v1.0.0](https://doi.org/10.5281/zenodo.25649644) 是本文配套工作。可用性及版本范围详见[归档核验](archive/README.md)。
+8. [Yan 与 Lin，2020](https://doi.org/10.23638/dmtcs-22-1-23)，*Discrete Math. Theor. Comput. Sci.* **22** (1), #23。[发行版全文](https://arxiv.org/pdf/1912.03674v3)定理 8.2 证明存在保持模式 $010$ 的双射，对应 $201$ 与 $210$。修订稿保留了原始归属。
+9. [Yıldırım，2026](https://doi.org/10.15672/hujms.1785478) 定理 1.6 和引理 1.9 已分别处理 $0211/0212$ 和 $0312/0321$。引理 1.9 使用上述长度三结果。本文另给自足证明。
+
+## 固定 010 的适用范围
+
+英文修订稿第 6.2 节单独说明 $010$ 本身不满足保守性。$0003112$ 与 $0003121$ 的各字母重数、弱纪录的位置与取值相同，只有后者含 $010$。这个例子用于说明限制条件，未归为观察 19 的原文。推论 20 保证在禁止 $100$ 和同时禁止 $010,100$ 时，单禁型的等价链仍成立。相减可知，所有长度上，只要 $100$ 不出现，两种 $010$ 状态各自的差均为零。
+
+在长度 12，按 $3012$ 侧的避免数减去 $3201$ 侧，含 $100$ 且避开 $010$ 的差为 $+3$，两者均出现的差为 $-3$。四行表已由两套算法独立核对，见[数据和方法](code-data/refinement/README.md)。该细分没有单独的 Lean 证明。
 
 此前同一项目的检索记录覆盖期刊网站、公开网页和 arXiv。Google Scholar 的访问遇到人工验证。尚无穷尽所有预印本、在线优先文章及未公开研究的依据。对新增的按出现次数等分布的结果，亦应单独核对研究范围与定义。
 
@@ -31,9 +45,9 @@ Yıldırım 的定理 1.6 已处理 0211 与 0212，引理 1.9 已处理 0312 �
 
 这仅反映两个索引在查询时的收录情况。更新延迟、尚未入库的引用、使用其他文献标识的预印本或未引用该文的独立研究，均可能影响结果。**不能由两个零值推断首创性。** 稿件中的新颖性陈述保留 “to the best of our knowledge” 的限定。被引数仅作查重工作记录。
 
-## 建议投稿措辞
+## 修订稿使用的核查和优先权措辞
 
-> Our independent enumeration confirms that all 596 numerical entries in the 57 rows of Table 1 of Yıldırım (2026) are accurate. We complement Table 1 by including three omitted patterns and resolve the six open pairs. The additional patterns are 1022, 1032 and 1203. Five of the proposed equivalences hold for every length. For the remaining pair, 3012 and 3201, the two sequences agree through length 11, as reported in Table 1. Extending the enumeration to length 12 separates them by three.
+> Our independent enumeration confirms that all 596 numerical entries in the 57 rows of Table 1 of Yıldırım [8] are accurate. We complement Table 1 by including three omitted patterns and resolve the six open pairs. The additional patterns are 1022, 1032 and 1203.
 
 > These results give, to the best of our knowledge, the first complete Wilf classification of classical length-four patterns on 010-avoiding inversion sequences.
 

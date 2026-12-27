@@ -2,7 +2,15 @@ cff-version: 1.2.0
 title: "Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4"
 message: "If you reference this Lean 4 formalization, classification data, or bijective proofs, please cite this repository."
 type: software
-version: "1.0.0"
+version: "1.1.0"
+doi: "10.5281/zenodo.25649643"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25649643"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25649644"
+    description: "Zenodo Version DOI (v1.0.0 baseline)"
 date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4"

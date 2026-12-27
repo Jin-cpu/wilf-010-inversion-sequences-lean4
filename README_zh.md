@@ -1,7 +1,5 @@
 # 长度四模式在避免 010 的逆序列上的 Wilf 分类
 
-[中文研究稿](wilf010.pdf) · [英文稿](manuscript.pdf) · [离线查询](explore.html) · [分类表](classes.tsv) · [复验记录](verification.md) · [文献核查](literature.md)
-
 这里的逆序列满足 $0\le e_i<i$，位置从 1 开始。只考察避免 $010$ 的序列，即不存在 $i<j<k$ 使 $e_i=e_k<e_j$。模式用相对大小标准化，允许重复数字和不连续的位置。长度 0 计空序列。
 
 ## 结论
@@ -13,11 +11,11 @@
 
 上述 15 元类的模式自身都含有 $010$。去掉该类，普通和强分类分别有 52 和 58 类。两个强双元素类为 $1011/1101$ 和 $2012/2102$。一般等式由全长度构造保证，单一长度的计算用于排除其余等价。即使允许合并所有更短长度的数据，这两个长度也不能降低。
 
-记 $X_\tau(e)$ 为模式在序列中的出现次数，每组严格递增的四个位置算一次，允许重叠。在长度 10 的所有 159,958 条允许序列上，任意固定整数 $r\ge2$ 的单个幂和 $\sum_e X_\tau(e)^r$ 都足以判定强等价。两模式用同一个 $r$。一阶在此长度失效。英文稿第 10 节给出有限核算与对所有高阶的归纳证明，Lean 工程包含这两部分。
+记 $X_\tau(e)$ 为模式在序列中的出现次数，每组严格递增的四个位置算一次，允许重叠。在长度 10 的所有 159,958 条允许序列上，任意固定整数 $r\ge2$ 的单个幂和 $\sum_e X_\tau(e)^r$ 都足以判定强等价。两模式用同一个 $r$。一阶在此长度失效。英文修订稿第 10 节给出有限核算与对所有高阶的归纳证明，Lean 工程包含这两部分。
 
 ### 六对候选关系
 
-| 候选 | 结论 | 英文稿 |
+| 候选 | 结论 | 英文修订稿 |
 |---|---|---|
 | `1101 / 1011` | 强等价 | §3 |
 | `2201 / 2210` | 普通等价，强等价不成立 | §§4、9 |
@@ -30,19 +28,20 @@
 
 ## 文件与验证范围
 
-- `manuscript.pdf` 和 `manuscript.html` 是同一英文稿的打印版和网页源文件。`manuscript.tex` 由同一份数学文本生成，供 LaTeX 编辑，分页可不同。交付 PDF 采用 HTML 排版。作者和单位留空。
-- `wilf010.pdf`、`wilf010.html` 提供中文证明和定位说明。`explore.html` 支持离线比较，能显示两种判据下的首次差异，内含长度 0 至 12 的避免数和 0 至 10 的分布。
-- `lean/Wilf.lean` 是统一入口。[英文说明](README.md) 列出完整定理名。Lean 形式化涵盖两种完整分类、最小长度、反例、长度 10 的幂和及成对出现判据。第 7、8 节的额外配对解释用 `reduced.py` 核验。
-- [计算附录](supplement.md) 仅记载已有的长度 12 一阶矩和两长度复数权重结果，附独立枚举及精确计算的核验方法。这部分没有 Lean 证明。恰好出现一次的单独分类未纳入定稿，留待后续研究。
-- `classes.tsv` 按模式列出两个类别及判据值。`score10` 为 $2N_{10,1}+N_{10,2}$，查询页使用平方和，判定结果一致。`table1.tsv` 为原文表 1 的补充表，`hist10.tsv` 为长度 10 全部分布，`histograms.json` 储存长度 0 至 12 的分布。系数按从零次到最高非零次排列。表格软件导入时应把模式列设置为文本，以保留前导零。
-- `evidence/` 保留本次独立复验的记录。`SHA256SUMS.txt` 列出包内其他文件的 SHA-256。`literature.md` 为作者使用的来源和查重记录。研究稿未经同行评审，未向外部发送。
+- 核心证明、数据和构建记录对应 [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25649644)。[公开仓库](https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4)的该标签含早期稿。此包为英文修订稿的配套材料，另含第 6.2 节的分组程序和新复核脚本。
+- [离线查询页](explore.html)支持比较任意两个模式。[分类表](classes.tsv)给出两个等价类和判据值。模式列请按文本导入，保留前导零。原表的补充数据在 [table1.tsv](table1.tsv)，长度 10 的多项式在 [hist10.tsv](hist10.tsv)，长度 0 至 12 的完整分布在 [histograms.json](histograms.json)。
+- [英文说明](README.md)列出主要 Lean 声明。[计算附录](supplement.md)保留长度 12 一阶矩和两个长度的复权重判据。它们、四行分组表以及第 7 至 8 节配对均有独立计算支持，未纳入 Lean。差值 3 本身已有 Lean 证明。
+- [四行表的底表](refinement/by-010-100.tsv)依次列出两种三字模式均不出现、仅出现 100、仅出现 010、两者均出现时的计数。每行都避开 `avoided` 列所示的长度四模式。
+- `evidence/` 保留构建、回放、公理报告及计算日志。`SHA256SUMS.txt` 对应当前包内的原始字节。
 
 ## 复算
 
 从本目录运行，使用 Python 3.10 或更新版本。请保留断言，不加 `-O`。下列检查只用标准库。
 
 ```text
+python -B audit_proofs.py
 python -B audit_data.py
+python -B refinement/check_cells.py
 python -B verify.py
 python -B occurrences.py
 python -B reduced.py --test 12
@@ -50,7 +49,7 @@ python -B positional.py 12
 python -B weights.py
 ```
 
-`audit_data.py` 核对数据转录。`verify.py` 做动态规划、直接枚举、排列对照和双射测试。`occurrences.py` 独立计算长度 10 的分布，复验幂和证明的有限部分。`reduced.py` 检查差值为 3 的有限配对。最后两个命令核对计算附录。重新提取期刊 PDF 另需 PyMuPDF，具体命令见 `literature.md`。
+`audit_data.py` 核对数据转录。`verify.py` 做动态规划、直接枚举、排列对照和双射测试。`occurrences.py` 独立计算长度 10 的分布，复验幂和证明的有限部分。`reduced.py` 检查差值为 3 的有限配对。最后两个命令核对计算附录。`audit_proofs.py` 从日志和当前源码核对既有证明记录。若已安装 Rust，附加运行 `python -B refinement/check_cells.py --rust` 即可独立穷举到长度 12。另装 PyMuPDF 后可使用 `python -B check_table1.py --pdf PATH` 从[期刊 PDF](https://dergipark.org.tr/en/download/article-file/5248148)重新提取已刊 596 项。
 
 安装 Lean 4.36.0 与 Lake 后，进入 `lean`。第一条命令仅显示构建计划和源码指纹，第二条逐模块编译和回放，无需 Mathlib。
 
@@ -61,3 +60,5 @@ python -B check.py --replay
 ```
 
 Windows 下，脚本将每次编译和每次回放分别限制为 4,096 MiB、360 秒。整套复验耗时超过 360 秒。回放范围为 `Wilf/` 中的 108 个证明模块，根文件仅含导入与公理报告。需从头复算时，直接使用新解压的副本。包内没有预编译缓存。
+
+[中文研究稿网页](wilf010.html)提供普通分类复验脚本所读取的数表。

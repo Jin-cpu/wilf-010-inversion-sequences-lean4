@@ -1,0 +1,10 @@
+Prefix counts and saved data agree for all 39 rows and 156 cells.
+Checked against position choices through n=8 and the 010 census through n=12.
+Nonconservative example and all three unmatched words checked.
+neither       4,132,936    4,132,936 +0
+only100       2,618,366    2,618,363 +3
+only010      88,383,738   88,383,738 +0
+both        325,260,252  325,260,255 -3
+Independent Rust traversal through all 12! inversion sequences agrees.
+PASS Table 3
+[safe_lean] status=OK exit=0 elapsed=6.67s PeakJobMemoryUsed=222.65MB PeakProcessMemoryUsed=166.62MB limit=4096MB

@@ -1,0 +1,5 @@
+Lean source SHA-256 25bea405f12886566d4a5954d1be464f01a6ef71e2701ccb52ba6cffcbc5544d
+Recorded run verified: 109 builds, 108 replays and 217 logs.
+223 distinct declarations including all 27 entry-point queries.
+Axiom union: Classical.choice, Quot.sound, propext.
+Peak MiB: 1820.26 Longest step (s): 124.48

@@ -1,0 +1,5 @@
+English PDF: 13 A4 pages, page numbers, embedded fonts, internal links,
+nine DOIs, GitHub repository, tagged release, and mailto verified.
+Acknowledgment and priority qualifier verified. All 180 appendix values match in TeX and PDF.
+Six numbered tables match the class data, Lean joint cells, refinement and pairing records.
+Chinese companion: 10 pages and all 60 avoidance values verified.
