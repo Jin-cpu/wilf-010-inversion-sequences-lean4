@@ -23,7 +23,7 @@ def tsv(path):
 
 
 def check(root):
-    data = root/'code-data' if (root/'code-data').is_dir() else root
+    data = root
     records = {r['pattern']:r for r in tsv(data/'classes.tsv')}
     target = {k:tuple(int(r[c]) for c in ('avoid12','once10','twice10'))
               for k,r in records.items() if int(r['avoid12'])!=6890723}
@@ -37,7 +37,7 @@ def check(root):
         assert len(doc)==13 and doc.metadata['author']=='Jing Wang'
         links = [a for p in doc for a in p.get_links()]
         assert {a['uri'] for a in links if a.get('uri')} == {
-            git,git+'/releases/tag/v1.1.0','mailto:'+mail,*('https://doi.org/'+d for d in dois)}
+            git,git+'/releases/tag/v1.2.0','mailto:'+mail,*('https://doi.org/'+d for d in dois)}
         assert all(0<=a.get('page',-1)<len(doc) for a in links if not a.get('uri'))
         fonts={f[0] for p in doc for f in p.get_fonts()}
         assert all(doc.extract_font(i)[3] for i in fonts)
@@ -49,13 +49,19 @@ def check(root):
             assert '\ufffd' not in t and '??' not in t
             assert all(70<=box[0] and box[2]<526 for box in p.get_text('blocks'))
             en.append(t)
-    print('English PDF: 13 A4 pages, page numbers, embedded fonts, internal links,')
-    print('nine DOIs, GitHub repository, tagged release, and mailto verified.')
+    assert re.findall(r'^\s*\[(\d+)\]', en[-2], re.M) == list('123456789')
+    print(f'English PDF: {len(en)} A4 pages, page numbers, embedded fonts, internal links,')
+    print(f'{len(dois)} DOIs, GitHub repository, v1.2.0 release, and mailto verified.')
+    print('All nine references on page 12; Appendix A on page 13.')
     txt=' '.join(' '.join(en).split())
     for k in ('Jing Wang','North China Electric Power University',mail,
               '2020 Mathematics Subject Classification. 05A05, 05A15.',
               'to the best of our knowledge','Data and code availability',
-              'Declaration of generative AI use','v1.1.0','Lean 4.36.0','leanchecker',
+              'Declaration of generative AI use','v1.2.0','Lean 4.36.0','leanchecker',
+              'Zenodo Concept DOI (all versions)', 'left inversion counts',
+              '1,239 tuples, 1,055 admit no valid filling', '184 profiles are feasible',
+              'almost-bijection between the two avoidance subclasses',
+              'ordered pairs of distinct occurrences in the same sequence',
               'Wilf-010-code-data.zip','Callan, Jelínek and Mansour'):
         assert k in txt,k
     ack = ('Our independent enumeration confirms that all 596 numerical entries in the 57 rows '
@@ -71,6 +77,10 @@ def check(root):
                 rows[items[i]]=tuple(int(v.replace(',','')) for v in items[i+1:i+4])
     assert rows==target
     tex=read(root/'manuscript.tex')
+    for phrase in (r'0\le j<12', r'R_{wx}(v)=R_w(v)+R_w(xv)\qquad (|v|<4)',
+                   r'For $n=0$, the empty sequence', 'fixing the empty sequence',
+                   r'\RepositoryURL/releases/tag/v1.2.0', '10.5281/zenodo.25649643'):
+        assert phrase in tex, phrase
     source={p:tuple(int(v.replace(',','')) for v in (a,b,c)) for p,a,b,c in
             re.findall(r'\\texttt\{([0-3]{4})\} & ([0-9,]+) & ([0-9,]+) & ([0-9,]+)',tex)}
     assert source==target
@@ -109,18 +119,6 @@ def check(root):
     for p,q,a,b,c,d in split:
         assert tuple(map(int,(a,b,c,d)))==target[p][1:]+target[q][1:]
     print('Six numbered tables match the class data, Lean joint cells, refinement and pairing records.')
-    with pymupdf.open(root/'wilf010.pdf') as d:
-        assert len(d)==10
-        zh=d[5].get_text(sort=True).split('15 元类')[0]
-        x={}
-        for line in zh.splitlines():
-            if re.match(r'^\s*[0-3]{4}\s',line):
-                for lbl,v in re.findall(r'([0-3]{4}(?: / [0-3]{4})?)\s+([0-9,]+)',line):
-                    for p in lbl.split(' / '):
-                        assert p not in x
-                        x[p]=int(v.replace(',',''))
-        assert x=={p:r[0] for p,r in target.items()}
-    print('Chinese companion: 10 pages and all 60 avoidance values verified.')
 
 
 if __name__=='__main__':

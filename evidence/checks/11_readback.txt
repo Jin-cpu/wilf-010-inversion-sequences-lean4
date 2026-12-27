@@ -1,5 +1,0 @@
-manuscript pages 12 A4, numbered, article DOI link present
-wilf010 pages 10 A4, numbered, article DOI link present
-PDF read-back passed for 60 x 3 English cells and all 60 Chinese avoidance values.
-Acknowledgment, requested sentence, added patterns and priority qualifier present.
-LaTeX structural and 60-row appendix checks passed. PDF typeset from HTML.

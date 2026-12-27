@@ -4,7 +4,7 @@ from collections import Counter
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
-import re
+import csv
 
 import classify
 import direct
@@ -34,12 +34,11 @@ def main():
     assert output.getvalue() == (root / 'census.txt').read_text(encoding="ascii")
     assert len(vectors) == 60 and len({v[-1] for v in vectors.values()}) == 52
     assert next(i for i in range(13) if vectors["3012"][i] != vectors["3201"][i]) == 12
-    # Compare the complete human-readable table to the DP output.
-    html = (root / 'wilf010.html').read_text(encoding="utf8")
-    data = re.findall(r'<tr><td><code>([0-3 /]+)</code></td><td>([0-9,]+)</td>', html)
-    listed = {p: int(v.replace(',', '')) for labels, v in data for p in labels.split(' / ')}
-    assert len(data) == 52 and listed == {p: v[-1] for p, v in vectors.items()}
-    print("DP and printed table agree.")
+    with (root / 'table1.tsv').open(encoding='utf8', newline='') as f:
+        rows = list(csv.DictReader(f, delimiter='\t'))
+    listed = {row['pattern']: tuple(int(row[f'n{i}']) for i in range(1, 13)) for row in rows}
+    assert len(rows) == 60 and listed == {p: tuple(v[1:]) for p, v in vectors.items()}
+    print("DP and all 720 counts in table1.tsv agree.")
     for n in range(9):
         total, counts = reference(n)
         assert all(v[n] == total - counts[p] for p, v in vectors.items())

@@ -2,16 +2,13 @@ cff-version: 1.2.0
 title: "Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4"
 message: "If you reference this Lean 4 formalization, classification data, or bijective proofs, please cite this repository."
 type: software
-version: "1.1.0"
+version: "1.2.0"
 doi: "10.5281/zenodo.25649643"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25649643"
     description: "Zenodo Concept DOI (all versions)"
-  - type: doi
-    value: "10.5281/zenodo.25649644"
-    description: "Zenodo Version DOI (v1.0.0 baseline)"
-date-released: "2026-12-26"
+date-released: "2026-12-27"
 license: MIT
 repository-code: "https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4"
 url: "https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4"
@@ -26,7 +23,8 @@ abstract: >-
   length-four patterns on 010-avoiding inversion sequences, formalized in Lean 4.36.0
   with zero Mathlib dependency, zero sorry, zero native_decide, and only the three
   standard foundational axioms (propext, Classical.choice, Quot.sound). All 108 proof
-  modules pass independent kernel replay via lean4checker. Establishes 53 ordinary
+  modules pass independent kernel replay via leanchecker, Lean 4's bundled replay
+  tool. Establishes 53 ordinary
   Wilf classes (sharp distinguishing length 12), 59 strong Wilf classes (sharp
   distinguishing length 10), resolves all six open pairs from Yildirim (2026) (five
   proved via all-length bijections; the sixth pair 3012 vs 3201 disproved at minimal

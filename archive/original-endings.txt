@@ -1,0 +1,16 @@
+73  README.md
+62  README_zh.md
+1,2,3,4,5,6  evidence/checks/01_tables.txt
+1,2,3,4,5  evidence/checks/02_article.txt
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15  evidence/checks/03_ordinary.txt
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16  evidence/checks/04_strong.txt
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22  evidence/checks/05_pairing.txt
+1  evidence/checks/06_compile.txt
+2  evidence/checks/07_independent.txt
+1,2,3,4  evidence/checks/08_supplement.txt
+1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23  evidence/checks/09_positions.txt
+68  independent.rs
+150  lean/Wilf/Shape.lean
+5  lean/lakefile.toml
+69  readback.py
+54  supplement.md

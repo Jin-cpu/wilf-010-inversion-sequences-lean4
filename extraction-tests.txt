@@ -1,0 +1,120 @@
+Wilf-010-code-data.zip
+SHA-256 fee4174de742de898bf18fc96da7c94f3621f157079b9504b2d42a2c3698c38f
+163 of 163 manifest entries verified after extraction.
+
+python -B audit_proofs.py
+Lean source SHA-256 25bea405f12886566d4a5954d1be464f01a6ef71e2701ccb52ba6cffcbc5544d
+Recorded run verified: 109 builds, 108 replays and 217 logs.
+223 distinct declarations including all 27 entry-point queries.
+Axiom union: Classical.choice, Quot.sound, propext.
+Peak MiB: 1820.26 Longest step (s): 124.48
+
+python -B audit_data.py
+57 rows, 596 published counts, complete agreement.
+35 rows through n=10, 18 through n=11, 4 through n=12.
+Additional patterns: 1022, 1032, 1203. Extended table: 60 x 12 = 720 counts.
+OK: all 75 patterns, 975 avoidance counts, 75 complete n=10 histograms.
+OK: Lean tables, offline reader, TSV files, all 5625 ordered pairs.
+
+python -B check_table1.py --pdf Yildirim-2026.pdf
+Source SHA-256 fd11ec3730ab97499d4346cce647b761c35c74d712e4d2048977e2d6ea7d030f
+57 rows, 596 published counts, complete agreement.
+35 rows through n=10, 18 through n=11, 4 through n=12.
+Additional patterns: 1022, 1032, 1203. Extended table: 60 x 12 = 720 counts.
+
+python -B verify.py
+DP and all 720 counts in table1.tsv agree.
+Independent permutation test through n=8 passed.
+Direct check through n=12 passed. 6890723 6751302 6751299
+0 words 1 directed tests 16
+1 words 1 directed tests 16
+2 words 2 directed tests 32
+3 words 5 directed tests 80
+4 words 15 directed tests 240
+5 words 53 directed tests 846
+6 words 215 directed tests 3412
+7 words 979 directed tests 15384
+8 words 4922 directed tests 76218
+9 words 26992 directed tests 409690
+All finite checks passed.
+
+python -B refinement/check_cells.py
+Prefix counts and saved data agree for all 39 rows and 156 cells.
+Checked against position choices through n=8 and the 010 census through n=12.
+Nonconservative example and all three unmatched words checked.
+neither       4,132,936    4,132,936 +0
+only100       2,618,366    2,618,363 +3
+only010      88,383,738   88,383,738 +0
+both        325,260,252  325,260,255 -3
+PASS Table 3
+
+python -B occurrences.py
+n=0 clean=1 checked
+n=1 clean=1 checked
+n=2 clean=2 checked
+n=3 clean=5 checked
+n=4 clean=15 checked
+n=5 clean=53 checked
+n=6 clean=215 checked
+n=7 clean=979 checked
+n=8 clean=4922 checked
+n=9 clean=26992 checked
+n=10 clean=159958 checked
+All 75 polynomials agree. Distinct positive power sums at r=2..78.
+Verified all 58 adjacent tail inequalities at r=79 and strict totals.
+59 classes by full histogram, by the pair (N1,N2), and by 2*N1+N2.
+No single multiplicity suffices at n=10 (independent finite check).
+
+python -B reduced.py --test 12
+n <=  8:   5 feasible reduced profiles,   15 reduced fillings, 0 unbalanced
+n <=  9:  15 feasible reduced profiles,   51 reduced fillings, 0 unbalanced
+n <= 10:  36 feasible reduced profiles,  179 reduced fillings, 0 unbalanced
+n <= 11:  82 feasible reduced profiles,  633 reduced fillings, 0 unbalanced
+n <= 12: 184 feasible reduced profiles, 2292 reduced fillings, 2 unbalanced
+Cells (neither, only 3012, only 3201, both)
+  s=(1, 4) c=(4, 4) -> (3, 10, 9, 10), lifts 3
+  s=(4, 1) c=(4, 4) -> (3, 9, 10, 10), lifts 6
+Avoidance difference: 6*(10-9) + 3*(9-10) = 3.
+n=1, clean=1, one-sided=0, unpaired=0
+n=2, clean=2, one-sided=0, unpaired=0
+n=3, clean=5, one-sided=0, unpaired=0
+n=4, clean=15, one-sided=0, unpaired=0
+n=5, clean=53, one-sided=0, unpaired=0
+n=6, clean=215, one-sided=0, unpaired=0
+n=7, clean=979, one-sided=0, unpaired=0
+n=8, clean=4922, one-sided=2, unpaired=0
+n=9, clean=26992, one-sided=66, unpaired=0
+n=10, clean=159958, one-sided=1274, unpaired=0
+n=11, clean=1016784, one-sided=19196, unpaired=0
+n=12, clean=6890723, one-sided=252663, unpaired=3
+
+python -B weights.py --independent evidence/independent.tsv
+All 975 distributions agree with the independent enumerator.
+First moment at length 12 separates all 59 classes. Witness verified through 12.
+Lengths 10 and 12: all 1711 polynomial gcds certified (1705, 4, 2).
+
+python -B positional.py 12
+1,000,000 at n=12, 18.2s
+2,000,000 at n=12, 33.0s
+3,000,000 at n=12, 47.1s
+4,000,000 at n=12, 67.8s
+5,000,000 at n=12, 89.2s
+6,000,000 at n=12, 110.5s
+n=0  clean=1  choices=0
+n=1  clean=1  choices=0
+n=2  clean=2  choices=0
+n=3  clean=5  choices=0
+n=4  clean=15  choices=15
+n=5  clean=53  choices=265
+n=6  clean=215  choices=3225
+n=7  clean=979  choices=34265
+n=8  clean=4922  choices=344540
+n=9  clean=26992  choices=3400992
+n=10  clean=159958  choices=33591180
+n=11  clean=1016784  choices=335538720
+n=12  clean=6890723  choices=3410907885
+elapsed=130.4s
+All available avoidance counts and all coefficients through n=10 agree.
+All 975 distributions match histograms.json.
+
+PASS: extracted files unchanged.

@@ -1,6 +1,6 @@
 % Run tectonic manuscript.tex, or compile twice with pdflatex.
 \documentclass[11pt,a4paper]{article}
-% Concept DOI of the public source and data archive (resolves to the latest release, v1.1.0).
+% Zenodo Concept DOI for all versions; the GitHub tag identifies this release.
 \newcommand*{\ReleaseDOI}{10.5281/zenodo.25649643}
 \newcommand*{\RepositoryURL}{https://github.com/Jin-cpu/wilf-010-inversion-sequences-lean4}
 \usepackage[T1]{fontenc}
@@ -42,7 +42,7 @@ We classify the $75$ classical patterns of length four on inversion sequences av
 \noindent{\small\textbf{2020 Mathematics Subject Classification.} 05A05, 05A15.\par}
 
 \section{Introduction}\label{sec:intro}
-An \emph{inversion sequence} of length $n$ is a sequence $e=e_1\cdots e_n$ of nonnegative integers satisfying $0\le e_i<i$ for all $1\le i\le n$. Inversion sequences of length $n$ are in natural bijection with permutations $\pi=\pi_1\cdots\pi_n$ of $\{1,\ldots,n\}$ via the Lehmer code, which sets $e_i=|\{j<i:\pi_j>\pi_i\}|$. For any word $w$ of integers, its \emph{reduction} $\red(w)$ is obtained by replacing its distinct letters, in increasing order, by $0,1,\ldots$ while preserving ties; for example, $\red(5969)=0212$. A \emph{pattern} is a word equal to its reduction. An \emph{occurrence} of a pattern $\tau$ in $e$ is a subsequence $e_{i_1}\cdots e_{i_k}$ with $1\le i_1<\cdots<i_k\le n$ such that $\red(e_{i_1}\cdots e_{i_k})=\tau$; occurrences are counted by their sets of positions and may overlap.
+An \emph{inversion sequence} of length $n$ is a sequence $e=e_1\cdots e_n$ of nonnegative integers satisfying $0\le e_i<i$ for all $1\le i\le n$. Inversion sequences of length $n$ are in natural bijection with permutations $\pi=\pi_1\cdots\pi_n$ of $\{1,\ldots,n\}$ via the left inversion counts $e_i=|\{j<i:\pi_j>\pi_i\}|$. For any word $w$ of integers, its \emph{reduction} $\red(w)$ is obtained by replacing its distinct letters, in increasing order, by $0,1,\ldots$ while preserving ties; for example, $\red(5969)=0212$. A \emph{pattern} is a word equal to its reduction. An \emph{occurrence} of a pattern $\tau$ in $e$ is a subsequence $e_{i_1}\cdots e_{i_k}$ with $1\le i_1<\cdots<i_k\le n$ such that $\red(e_{i_1}\cdots e_{i_k})=\tau$; occurrences are counted by their sets of positions and may overlap.
 
 In this paper we restrict attention to $010$-avoiding inversion sequences. Let $C_n$ denote the set of inversion sequences of length $n$ that avoid $010$, so that no indices $i<j<k$ satisfy $e_i=e_k<e_j$; by convention $C_0$ consists of the empty word. For $e\in C_n$ and a pattern $\tau$, let $X_\tau(e)$ denote the number of occurrences of $\tau$ in $e$, and define the distribution polynomial and avoidance count
 \[
@@ -57,11 +57,11 @@ The systematic study of classical pattern avoidance in inversion sequences was i
 \]
 More recently, \Yildirim~\cite{yildirim} investigated the joint avoidance of $010$ and a classical length-four pattern, obtaining exact enumerations for eight patterns and noting on p.~1685 six candidate pairs that \textquotedblleft{}may be Wilf-equivalent.\textquotedblright{}
 
-Passing from unrestricted inversion sequences to the ambient class $C_n$ introduces subtle obstacles. Unlike $100$ and $\{010,100\}$, the single pattern $010$ is not conservative in the sense of~\cite{cjm}, so the unrestricted chain $3012\sim 3210\sim 3201$ does not transfer automatically; as we show below, it splits on $C_n$ into the singleton $3012$ and the pair $3201\sim 3210$. Moreover, $3012$ and $3201$ agree in avoidance count through length $11$ ($1{,}006{,}469$ sequences each) and first diverge at length $12$ by only $3$ out of $|C_{12}|=6{,}890{,}723$, rendering short-length tables inconclusive while naive enumeration over all $12!$ inversion sequences is prohibitive. Extending the classification to full occurrence distributions poses a further subtlety: at the minimal separating length $n=10$, neither any single coefficient $[q^k]F_{10,\tau}(q)$ nor the first moment suffices to distinguish all strong classes.
+The restriction to $C_n$ changes the unrestricted classification. Unlike $100$ and $\{010,100\}$, the pattern $010$ is not conservative in the sense of~\cite{cjm}. The chain $3012\sim 3210\sim 3201$ splits into the singleton $3012$ and the pair $3201\sim 3210$. The counts for $3012$ and $3201$ agree through length $11$ ($1{,}006{,}469$ each), then differ by just $3$ out of $|C_{12}|=6{,}890{,}723$. A recurrence avoids scanning all $12!=479{,}001{,}600$ inversion sequences separately for each pattern. For strong equivalence, neither a single coefficient $[q^k]F_{10,\tau}(q)$ nor the first moment separates all classes.
 
-We resolve both the ordinary and strong Wilf classifications of all $75$ classical length-four patterns on $C_n$. Our independent enumeration confirms that all 596 numerical entries in the 57 rows of Table~1 of \Yildirim~\cite{yildirim} are accurate. We complement Table~1 by including three omitted patterns and resolve the six open pairs. The additional patterns are $1022$, $1032$ and $1203$. Five of the six pairs are Wilf equivalent for all $n$, whereas $3012$ and $3201$ separate at length $12$ with $A_{12}(3012)-A_{12}(3201)=3$. In total, the $75$ patterns form $53$ ordinary Wilf classes, decided optimally by $A_{12}$, and $59$ strong Wilf classes, decided optimally by $F_{10,\tau}$---or equivalently by the $r$th power sum of $X_\tau$ on $C_{10}$ for any fixed integer $r\ge2$. All equivalences are proved bijectively, the gap of $3$ for $(3012,3201)$ is accounted for explicitly via reduced fillings, and both classifications together with the power-sum criterion are formally verified in Lean~4.
+We resolve both the ordinary and strong Wilf classifications of all $75$ classical length-four patterns on $C_n$. Our independent enumeration confirms that all 596 numerical entries in the 57 rows of Table~1 of \Yildirim~\cite{yildirim} are accurate. We complement Table~1 by including three omitted patterns and resolve the six open pairs. The additional patterns are $1022$, $1032$ and $1203$.
 
-The remainder of the paper is organized as follows. Subsection~\ref{sec:main} states our two main classification theorems. Section~\ref{sec:bijections} constructs bijections establishing all eight nontrivial equivalences for arbitrary length. Section~\ref{sec:separation3012} develops the exact avoidance recurrence, explains how the conservative restriction $100$ localizes the discrepancy between $3012$ and $3201$, and isolates the three unmatched sequences at length $12$. Section~\ref{sec:strong_all} completes the proofs of Theorems~\ref{thm:ordinary} and~\ref{thm:strong}, proves the single power-sum criterion, and describes our computational and Lean~4 verification. Section~\ref{sec:conclusion} concludes the paper, and Appendix~\ref{sec:appendix} tabulates the separating invariants for all $60$ nonredundant patterns.
+Section~\ref{sec:bijections} proves the eight equivalences by bijections. Section~\ref{sec:separation3012} separates $3012$ and $3201$ and identifies the three unmatched sequences. Section~\ref{sec:strong_all} completes the classification proofs, derives the power-sum criterion and describes the Lean verification. Appendix~\ref{sec:appendix} lists the separating invariants.
 
 \subsection{Classification theorems}\label{sec:main}
 The numbers of surjections from a four-element set onto alphabets of sizes $1,2,3,4$ are $1,14,36,24$, respectively, giving $75$ classical patterns of length four. Checking the four triples of positions in each pattern shows that precisely the following $15$ contain $010$:
@@ -128,7 +128,7 @@ Every nonempty sequence $e\in C_n$ begins with one or more zeros followed exclus
 The patterns $0211$ and $0212$ are Wilf equivalent on $C_n$.
 \end{proposition}
 \begin{proof}
-Since $e_1=0$ precedes the entire positive suffix, a sequence $e\in C_n$ avoids $0211$ if and only if its positive suffix avoids $100$; similarly, $e$ avoids $0212$ if and only if its positive suffix avoids $101$.
+For $n=0$, the empty sequence $\varnothing\in C_0$ avoids both patterns and is fixed by the bijection. For $n\ge1$, since $e_1=0$ precedes the entire positive suffix, a sequence $e\in C_n$ avoids $0211$ if and only if its positive suffix avoids $100$; similarly, $e$ avoids $0212$ if and only if its positive suffix avoids $101$.
 
 In a positive suffix avoiding both $010$ and $100$, any repeated letter must equal the current running maximum: if a repeated value $x$ were preceded by a larger letter before its first occurrence, those three entries would form $100$, whereas a larger letter between its first occurrence and the repeat would form $010$. Conversely, repeating the current maximum never creates $010$ or $100$. On the other hand, in a positive suffix avoiding both $010$ and $101$, two equal letters can enclose neither a larger nor a smaller letter, so a repeated letter must equal the immediately preceding entry; conversely, repeating the last letter never creates $010$ or $101$.
 
@@ -153,7 +153,7 @@ Thus, for any sequence in either avoidance class, the marked entries decompose i
 Moreover, every greedy choice is forced in the respective avoidance class, since leaving a more extreme eligible value for a later run would create the forbidden order between the two runs. Conversely, any forbidden tail must consist of two marked positions, and the threshold remains constant across each marked run because marked letters cannot raise it; hence the greedy assignment prevents the forbidden tail from starting in any run. Every reassigned value lies below an earlier unmarked letter and thus satisfies $e_i<i$. Finally, equal marked letters remain contiguous, no marked value appears unmarked, and between two equal unmarked letters ending at position $k$ every modified entry lies below a threshold at most $h_k\le e_k$, so $010$-avoidance is preserved. Since both greedy fillings recover the same retained data, they yield mutually inverse bijections between the two avoidance classes.
 \end{proof}
 
-Specializing Proposition~\ref{prop:threshold} to $\rho=00,01,10$ yields the three pairs $(2201,2210)$, $(2301,2310)$ and $(3201,3210)$ in Table~\ref{tab:pairs}. For the pair $(0312,0321)$, removing the initial run of zeros reduces avoidance of $0312$ and $0321$ to avoidance of $201$ and $210$ on the positive suffix; applying the construction of Proposition~\ref{prop:threshold} with $\rho=0$ (retaining the original inversion bounds $e_i<i$ throughout) and restoring the initial zeros yields a self-contained bijection.
+Specializing Proposition~\ref{prop:threshold} to $\rho=00,01,10$ yields the three pairs $(2201,2210)$, $(2301,2310)$ and $(3201,3210)$ in Table~\ref{tab:pairs}. For the pair $(0312,0321)$, fixing the empty sequence $\varnothing\in C_0$ and, for $n\ge1$, removing the initial run of zeros reduces avoidance of $0312$ and $0321$ to avoidance of $201$ and $210$ on the positive suffix; applying the construction of Proposition~\ref{prop:threshold} with $\rho=0$ (retaining the original inversion bounds $e_i<i$ throughout) and restoring the initial zeros yields a self-contained bijection.
 
 \subsection{Segment redistribution}\label{sec:segments}
 It remains to establish the equivalence $2021\sim 2120$. Given a nonempty $010$-avoiding word $w$ with first letter $x$, we factor $w$ at all $m\ge1$ occurrences of $x$ as
@@ -187,13 +187,13 @@ As an illustration of Proposition~\ref{prop:segments}, applying $\Psi$ to $0^5\,
 \section{Separation of 3012 and 3201}\label{sec:separation3012}
 
 \subsection{Exact avoidance recurrence}\label{sec:recurrence}
-To establish the finite portion of Theorem~\ref{thm:ordinary}, let $D=\{0,\ldots,11\}$ and fix a length-four pattern $\tau$. With each prefix $w$ avoiding both $010$ and $\tau$, we associate the state $(S,B,P)$ defined by:
+To establish the finite portion of Theorem~\ref{thm:ordinary}, let $D=\{0,\ldots,11\}$ and fix a length-four pattern $\tau$. With each prefix $w$ of length $j\le 12$ avoiding both $010$ and $\tau$, we associate the state $(S,B,P)$ defined by:
 \begin{itemize}
 \item $S\subseteq D$, the set of letters occurring in $w$;
 \item $B\subseteq D$, the set of letters $t\in D$ for which appending $t$ to $w$ completes an occurrence of $010$ or $\tau$ at the new position (ignoring the position bound on $t$);
 \item $P\subseteq D^2$, the set of ordered pairs $(z,t)$ for which $w$ contains a two-letter subsequence $uv$ satisfying $\red(uvzt)=\tau$.
 \end{itemize}
-The empty prefix corresponds to the state $(\varnothing,\varnothing,\varnothing)$ with weight $1$. Extending a prefix of length $j$ by any letter $x\in\{0,\ldots,j\}\setminus B$ yields the updated state $(S',B',P')$ given by
+The empty prefix corresponds to the state $(\varnothing,\varnothing,\varnothing)$ with weight $1$. Extending a prefix of length $0\le j<12$ by any letter $x\in\{0,\ldots,j\}\setminus B$ yields the updated state $(S',B',P')$ given by
 \begin{align*}
  S'&=S\cup\{x\},\\
  B'&=B\cup\{u\in S\mid u<x\}\cup\{t\in D\mid (x,t)\in P\},\\
@@ -228,7 +228,7 @@ At length $12$, Table~\ref{tab:joint} gives
 showing that the two avoidance counts first separate at $n=12$ with exact difference $3$.
 
 \subsection{Refinement by conservative restrictions}\label{sec:conservative}
-Callan, Jel\'{\i}nek and Mansour~\cite{cjm} call a set of patterns \emph{conservative} if avoidance of the set is completely determined by the multiplicity of each letter and the number of times it occurs as a weak left-to-right maximum (a position whose entry is at least as large as every preceding entry). By~\cite[Observation~19]{cjm}, both $100$ and $\{010,100\}$ are conservative. In contrast, the single pattern $010$ is not conservative: the inversion sequences $0003112$ and $0003121$ share the same letter multiplicities and the same weak left-to-right maxima, yet only the latter contains $010$.
+Callan, Jel\'{\i}nek and Mansour~\cite{cjm} call a set of patterns \emph{conservative} if avoidance of the set is completely determined by the multiplicity of each letter and the number of times it occurs as a weak left-to-right maximum (a position whose entry is at least as large as every preceding entry). By~\cite[Observation~19]{cjm}, the pattern $100$ and the pair $\{010,100\}$ are conservative. In contrast, the single pattern $010$ is not conservative: the inversion sequences $0003112$ and $0003121$ share the same letter multiplicities and the same weak left-to-right maxima, yet only the latter contains $010$.
 
 By~\cite[Corollaries~16 and~20]{cjm}, the unrestricted equivalence $3012\sim 3210\sim 3201$ persists under any conservative restriction, and hence holds both for $100$-avoiders and for $\{010,100\}$-avoiders at every length. Subtracting the latter from the former shows that among $100$-avoiding inversion sequences containing $010$, the counts for $3012$ and $3201$ also agree for all $n$. Because the unrestricted counts agree as well, any discrepancy on $C_n$ must occur entirely among sequences containing $100$ and must be exactly balanced by an opposite discrepancy among sequences containing both $010$ and $100$.
 
@@ -270,7 +270,7 @@ For any three ranks $x,y,z$ chosen in left-to-right order with $x$ lying in bloc
 The record preceding block $i$ always supplies a valid first letter for either occurrence; conversely, the last three letters of any occurrence of $3012$ or $3201$ must be nonrecords, and its first letter may be replaced by the running maximum immediately preceding the second. Thus these rank tests are exact.
 
 \paragraph{Enumeration of reduced profiles.}
-Setting $m=\sum_{i=1}^r s_i$, inequality~\eqref{eq:capacity} at $i=1$ implies $m+r+2\le n$. For $n=12$, we enumerate all tuples $(d,r,s,c)$ with $3\le d\le m$, $1\le r\le d$, $m+r+2\le 12$, compositions $s=(s_1,\ldots,s_r)$ of $m$, and nondecreasing capacities $c=(c_1,\ldots,c_r)$ ending at $d$ that satisfy~\eqref{eq:capacity}. Moreover,~\eqref{eq:capacity} is also sufficient to realize any valid reduced filling at length $n$: taking one positive record $c_i+t_i$ before block $i$, choosing the nonrecord alphabet from $\{1,\ldots,d+t_r\}$ by omitting the distinct record values, leaving each contracted run at length $1$, and padding the start with zeros produces a valid member of $C_n$. Table~\ref{tab:profiles} summarizes the feasible reduced profiles and fillings for $8\le n\le 12$.
+Put $m=\sum_i s_i$. At $i=1$, inequality~\eqref{eq:capacity} gives $m+r+2\le n$. For $n=12$ we enumerate $3\le d\le m$, $1\le r\le d$, compositions $s$ of $m$ into $r$ parts and nondecreasing positive capacities $c$ ending at $d$, subject to~\eqref{eq:capacity}. Of $1{,}239$ tuples, $1{,}055$ admit no valid filling (e.g., $s=(2,1)$, $c=(1,3)$). The remaining $184$ profiles are \emph{feasible}. Indeed, any valid filling satisfying~\eqref{eq:capacity} lifts to length $n$: put one record $c_i+t_i$ before each block $i$, use the nonrecord alphabet obtained by deleting the distinct records from $\{1,\ldots,d+t_r\}$, take unit run lengths and pad the start with zeros. Inequality~\eqref{eq:capacity} ensures each record meets its inversion bound. Table~\ref{tab:profiles} counts feasible profiles and their fillings.
 
 \begin{table}[htbp]
 \centering\small
@@ -309,7 +309,7 @@ In both unbalanced profiles, the record preceding the first block has value at l
  A_{12}(3012)-A_{12}(3201)=3(9-10)+6(10-9)=3.
 \]
 
-We obtain an explicit almost-bijection on $C_n$ for $n\le12$ by fixing all words containing neither pattern and matching the two one-sided sets lexicographically within each fixed choice of records, alphabet, and run lengths, with one adjustment on the two unbalanced profiles: before matching, we reserve the filling $1\,|\,2434$ (containing only $3012$) in the profile $s=(1,4)$ and the filling $2414\,|\,3$ (containing only $3201$) in the profile $s=(4,1)$, and pair their lifts across the two profiles for $h\in\{5,6,7\}$. The sole unmatched sequences in $C_{12}$ are therefore
+We obtain an explicit almost-bijection between the two avoidance subclasses $\{e\in C_n:X_{3012}(e)=0\}$ and $\{e\in C_n:X_{3201}(e)=0\}$ for $n\le12$ by fixing all words containing neither pattern and matching the two one-sided sets lexicographically within each fixed choice of records, alphabet, and run lengths, with one adjustment on the two unbalanced profiles: before matching, we reserve the filling $1\,|\,2434$ (containing only $3012$) in the profile $s=(1,4)$ and the filling $2414\,|\,3$ (containing only $3201$) in the profile $s=(4,1)$, and pair their lifts across the two profiles for $h\in\{5,6,7\}$. The sole unmatched sequences among the $3012$-avoiders in $C_{12}$ are therefore
 \[
  0^5\,5\,2\,4\,1\,4\,h\,3,\qquad h\in\{8,9,10\}.
 \]
@@ -362,7 +362,7 @@ For a positive integer $r$, define the unnormalized $r$th moment at length $10$ 
 where the upper limit reflects the $\binom{10}{4}=210$ choices of four positions. In contrast to individual coefficients, a single power sum of order at least $2$ (using the same exponent for both patterns) decides strong equivalence.
 
 \begin{theorem}\label{thm:moments}
-For any fixed integer $r\ge2$, two length-four patterns $\sigma$ and $\tau$ are strongly Wilf equivalent on $C_n$ if and only if $M_r(\sigma)=M_r(\tau)$. This criterion fails for $r=1$. Moreover, equality of $M_2-M_1$ is also necessary and sufficient for strong equivalence.
+For any fixed integer $r\ge2$, two length-four patterns $\sigma$ and $\tau$ are strongly Wilf equivalent on $C_n$ if and only if $M_r(\sigma)=M_r(\tau)$. This criterion fails for $r=1$. Equality of the statistic $M_2(\tau)-M_1(\tau)=\sum_{e\in C_{10}}X_\tau(e)(X_\tau(e)-1)$ also characterizes strong equivalence. It counts ordered pairs of distinct occurrences in the same sequence, allowing overlap.
 \end{theorem}
 \begin{proof}
 Necessity is immediate from the definition of strong equivalence. For sufficiency, consider the complete length-$10$ coefficient vectors $(N_{10,0}(\tau),\ldots,N_{10,210}(\tau))$ for representatives of the $59$ strong classes. Direct exact-integer evaluation verifies that the $59$ values of $M_r(\tau)$ are pairwise distinct for every integer $2\le r\le 78$.
@@ -377,7 +377,7 @@ A second finite integer check verifies that at $r=79$, every adjacent pair satis
 \]
 because the coefficient of $k^r(b_k-a_k)$ on the right-hand side is $j+(k-j)=k$. Thus the nonnegativity of $D_r(j)$ and the strict positivity of $D_r(1)$ propagate from $r$ to $r+1$. Since $D_r(1)$ is precisely the difference of the two $r$th moments, induction shows that $M_r$ is strictly increasing along this linear order for every integer $r\ge79$.
 
-Direct evaluation similarly confirms that the $59$ values of $M_2(\tau)-M_1(\tau)$ (which counts ordered pairs of distinct, possibly overlapping occurrences of $\tau$ across $C_{10}$) are pairwise distinct. Finally, the explicit polynomials for $3012$ and $3201$ in Section~\ref{sec:separate} yield
+Direct evaluation similarly confirms that the $59$ values of $M_2(\tau)-M_1(\tau)$ are pairwise distinct. Finally, the explicit polynomials for $3012$ and $3201$ in Section~\ref{sec:separate} yield
 \[
  M_1(3012)=M_1(3201)=876,\qquad M_2(3012)=1{,}364,\qquad M_2(3201)=1{,}362,
 \]
@@ -387,34 +387,33 @@ showing that $M_1$ fails to separate all strong classes at length $10$.
 \subsection{Computational and formal verification}\label{sec:verify}
 
 \paragraph{Coefficients by position choices.}
-To compute the full occurrence polynomials $F_{n,\tau}(q)$ without enumerating words individually, for a prefix $w$ and a tuple $v$ of at most four letters let $R_w(v)$ count the subsequences of $w$ of length $4-|v|$ whose concatenation with $v$ reduces to $\tau$. Then $R_w(\varnothing)=X_\tau(w)$, while for $|v|=4$ the value $R_w(v)$ is simply the indicator of $\red(v)=\tau$. Starting from $R_\varnothing(v)=0$ for $|v|<4$, appending a letter $x$ updates the counters by
+For a prefix $w$ and $|v|\le4$, let $R_w(v)$ count subsequences of $w$ of length $4-|v|$ that reduce to $\tau$ after appending $v$. Thus $R_w(\varnothing)=X_\tau(w)$ and $R_w(v)=\mathbf{1}_{\red(v)=\tau}$ is constant for $|v|=4$. For shorter $v$, start with $R_\varnothing(v)=0$. Skipping or selecting a new position gives
 \[
- R_{wx}(v)=R_w(v)+R_w(xv),
+ R_{wx}(v)=R_w(v)+R_w(xv)\qquad (|v|<4).
 \]
-corresponding to skipping or selecting the new position, respectively. Extending prefixes while maintaining $010$-avoidance and the inversion bounds and accumulating $q^{R_w(\varnothing)}$ at the final step yields every coefficient of $F_{n,\tau}(q)$.
+Extending valid prefixes of words in $C_n$ under the inversion bounds and accumulating $q^{R_w(\varnothing)}$ at length $n$ yields $F_{n,\tau}(q)$.
 
 Before the tenth step, each counter $R_w(v)$ is bounded by $2^9=512$, so packing counters in base $1024$ avoids carries. Evaluating the polynomial at $q=10^7$ recovers all coefficients uniquely from a single natural number, since every coefficient is at most $|C_{10}|\le10!<10^7$. Both the packed-counter arithmetic and the digit bounds are proved within the formal development.
 
 \paragraph{Formal verification and independent checks.}
-All finite classifications and power-sum certificates in Theorems~\ref{thm:ordinary}, \ref{thm:strong} and~\ref{thm:moments} have been formally verified in Lean~4.36.0 using only \texttt{Init} and local modules, without Mathlib, \texttt{sorry}, or \texttt{native\_decide}. The formalization defines pattern avoidance via sublists, defines $X_\tau$ by position recursion, proves the finite recurrences sound, certifies the numerical tables by kernel reduction, and formalizes the all-length bijections; in the namespace \texttt{Wilf.Quad}, the principal theorems are \texttt{classification}, \texttt{strong\_classification}, \texttt{power\_criterion}, and \texttt{words\_criterion} (which expresses Theorem~\ref{thm:moments} directly as a sum over $C_{10}$). A clean build of all $109$ targets followed by independent kernel replay of all $108$ proof modules via \texttt{leanchecker} verified that across $223$ audited declarations the only axioms used are \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
+Lean~4.36.0 verifies Theorems~\ref{thm:ordinary}, \ref{thm:strong} and~\ref{thm:moments} using only \texttt{Init} and local modules, without Mathlib, \texttt{sorry} or \texttt{native\_decide}. The proofs use sublists for avoidance, position recursion for $X_\tau$, all-length bijections and kernel reduction for the finite certificates. In \texttt{Wilf.Quad}, the main results are \texttt{classification}, \texttt{strong\_classification}, \texttt{power\_criterion} and \texttt{words\_criterion}, the last stated directly over $C_{10}$. A clean build covered all $109$ targets. Lean's \texttt{leanchecker} replayed all $108$ proof modules. The $223$ audited declarations use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
-Table~\ref{tab:joint} and the minimal gap of $3$ at length $12$ are proved in Lean via an unfinished-suffix recurrence. As independent cross-checks outside Lean, separate programs verified Table~\ref{tab:conservative} both by prefix counting and by exhaustive traversal of all $12!$ inversion sequences, confirmed the reduced-filling matching of Section~\ref{sec:reduced} exhaustively, and enumerated all $159{,}958$ sequences in $C_{10}$ together with all $210$ four-position subsets per sequence to recompute $F_{10,\tau}(q)$ and recheck Theorem~\ref{thm:moments}.
+Lean proves Table~\ref{tab:joint} and the first difference of $3$ via an unfinished-suffix recurrence. Independent programs checked Table~\ref{tab:conservative} by prefix counting and by traversing all $12!$ inversion sequences, tested the matching in Section~\ref{sec:reduced} exhaustively, and recomputed the distributions and moment certificates from all $210$ choices of positions in each of the $159{,}958$ words in $C_{10}$.
 
 \section{Conclusion}\label{sec:conclusion}
-In this paper, we have established the complete ordinary and strong Wilf classifications of all $75$ classical length-four patterns on $010$-avoiding inversion sequences, obtaining $53$ ordinary classes decided optimally at length $12$ and $59$ strong classes decided optimally at length $10$. We confirmed all $596$ published entries of Table~1 of~\cite{yildirim}, supplied the three omitted patterns, resolved all six open candidate pairs---proving five bijectively and isolating the three unmatched sequences for $(3012,3201)$ at length $12$---and formally verified both classifications and the single power-sum criterion ($r\ge2$) in Lean~4.
+The $75$ patterns form $53$ ordinary and $59$ strong classes, with sharp test lengths $12$ and $10$. Five of the six candidate pairs in~\cite{yildirim} admit bijections. For the sixth, three unmatched $3012$-avoiders explain the first discrepancy. At length $10$, any fixed integer moment of order at least two distinguishes all strong classes.
 
 \section*{Data and code availability}
-The Lean proofs, verification logs, enumeration programs, refinement scripts for Table~\ref{tab:conservative}, classification tables and occurrence distributions are archived on Zenodo as \href{https://doi.org/\ReleaseDOI}{v1.1.0}~\cite{wang}. The \href{\RepositoryURL/releases/tag/v1.1.0}{corresponding GitHub release} also includes an offline pattern lookup page. The source repository is
+The \href{\RepositoryURL/releases/tag/v1.2.0}{v1.2.0 release} provides \texttt{Wilf-010-code-data.zip} and an offline lookup page with Chinese text and English labels. The Lean proofs, logs, enumeration programs, Table~\ref{tab:conservative} refinement and classification data~\cite{wang} are available at
 \begin{center}
 \small\expandafter\url\expandafter{\RepositoryURL}.
 \end{center}
-The same supplementary files accompany this manuscript in \texttt{Wilf-010-code-data.zip}.
 
 \section*{Declaration of generative AI use}
 The author used OpenAI Codex to assist with mathematical arguments, computational enumeration, Lean formalization, reference checks and manuscript preparation. Lean kernel replay and separate enumeration programs checked the results specified in Section~\ref{sec:verify}. The author is responsible for the content of the manuscript.
 
 \begin{thebibliography}{9}
-\small
+\small\setlength{\itemsep}{3pt}
 \bibitem{auli}
 J.~S. Auli and S.~Elizalde.
 Consecutive patterns in inversion sequences.
@@ -454,7 +453,7 @@ Completing the enumeration of inversion sequences avoiding one or two patterns o
 \bibitem{wang}
 J.~Wang.
 \emph{Wilf Equivalence of Length-Four Patterns on 010-Avoiding Inversion Sequences: Formal Proofs in Lean 4}.
-Software and data, v1.1.0, Zenodo (2026).
+Software and data, \href{\RepositoryURL/releases/tag/v1.2.0}{v1.2.0} (2026). Zenodo Concept DOI (all versions):
 \doi{\ReleaseDOI}.
 
 \bibitem{yan}

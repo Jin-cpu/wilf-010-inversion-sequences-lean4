@@ -81,8 +81,10 @@ def main():
     ap.add_argument("--plan",action="store_true",help="show order and exit")
     ap.add_argument("--replay",action="store_true",help="also replay each compiled module against its imports")
     ap.add_argument("--log-dir",type=Path,default=ROOT/"check-logs")
-    ap.add_argument("--timeout",type=int,default=360,help="per module on Windows, in seconds")
+    ap.add_argument("--timeout",type=int,default=360,help="seconds per build or replay (default: 360)")
     opts=ap.parse_args()
+    if opts.timeout <= 0:
+        ap.error("--timeout must be positive")
     plan,content=build_plan(opts.target)
     sig=digest(plan,content)
     print("Lean source SHA-256",sig,flush=True)
@@ -101,7 +103,14 @@ def main():
     t0=time.monotonic()
     def run(action, module, args):
         t=time.monotonic()
-        p=subprocess.run(guard+args,cwd=ROOT,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        try:
+            p=subprocess.run(guard+args,cwd=ROOT,env=env,stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT,timeout=None if guard else opts.timeout)
+        except subprocess.TimeoutExpired as exc:
+            (log/(module+"."+action+".log")).write_bytes(exc.stdout or b"")
+            with summary.open("a",encoding="utf8") as f:
+                f.write(f"{action}\t{module}\t{time.monotonic()-t:.2f}\t-\ttimeout\n")
+            raise SystemExit(f"{module} {action} exceeded {opts.timeout}s") from None
         elapsed=time.monotonic()-t
         msg=p.stdout.decode("utf8",errors="replace")
         path=log/(module+"."+action+".log")
