@@ -22,7 +22,7 @@ Gökhan Yıldırım，[*Enumeration of inversion sequences avoiding 010 and some
 4. [Hong 与 Li，2022](https://doi.org/10.37236/10948)，*Electron. J. Combin.* **29** (4), #P4.37。[刊本](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v29i4p37/pdf)第 11 页猜想 20 提出单禁型 $3012$ 与 $3201$ 的问题。修订稿使用正式发表版本的编号。
 5. [Mansour 与 Shattuck](https://doi.org/10.1515/puma-2015-0016)，*Pure Math. Appl.* **25** (2), 157–176。[刊本首页](https://reference-global.com/pdf/10.1515/puma-2015-0016)列 2015，Crossref 记录印刷年份 2015、在线年份 2016。稿件采用卷期年份 2015。
 6. [Testart，2025](https://doi.org/10.37236/13750)，*Electron. J. Combin.* **32** (4), #P4.46。[刊本](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p46/pdf)第 47 页第 4.13 节讨论 $\{010,201\}$ 与 $\{010,210\}$，并将已有双射归给 Yan 与 Lin。
-7. [Wang，2026，软件与数据 v1.0.0](https://doi.org/10.5281/zenodo.25649644) 是本文配套工作。可用性及版本范围详见[归档核验](archive/README.md)。
+7. [Wang，2026，软件与数据 v1.1.0](https://doi.org/10.5281/zenodo.25649643)（概念 DOI，自动解析至最新发行版 v1.1.0；原 v1.0.0 基线版本 DOI `10.5281/zenodo.25649644` 核验详见[归档核验](archive/README.md)）。
 8. [Yan 与 Lin，2020](https://doi.org/10.23638/dmtcs-22-1-23)，*Discrete Math. Theor. Comput. Sci.* **22** (1), #23。[发行版全文](https://arxiv.org/pdf/1912.03674v3)定理 8.2 证明存在保持模式 $010$ 的双射，对应 $201$ 与 $210$。修订稿保留了原始归属。
 9. [Yıldırım，2026](https://doi.org/10.15672/hujms.1785478) 定理 1.6 和引理 1.9 已分别处理 $0211/0212$ 和 $0312/0321$。引理 1.9 使用上述长度三结果。本文另给自足证明。
 

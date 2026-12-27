@@ -19,7 +19,8 @@ authors:
   - alias: "Jin-cpu"
     family-names: "Wang"
     given-names: "Jing"
-    email: "48656357az@gmail.com"
+    email: "220261020419@ncepu.edu.cn"
+    affiliation: "North China Electric Power University"
 abstract: >-
   Complete ordinary and strong Wilf classification of all 75 standardized classical
   length-four patterns on 010-avoiding inversion sequences, formalized in Lean 4.36.0
